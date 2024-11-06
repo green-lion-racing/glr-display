@@ -6,3 +6,4 @@
 /TouchGFX/generated
 /TouchGFX/gui
 /TouchGFX/simulator
+*.ld
