@@ -1,12 +1,12 @@
+/Debug
 /Drivers
 /Middlewares
+/Release
 /TouchGFX/build
 /TouchGFX/config
 /TouchGFX/generated
-/TouchGFX/gui
 /TouchGFX/simulator
 /TouchGFX/target
-
 
 *.ld
 .settings

@@ -23,7 +23,7 @@
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
-
+#include <gui/base_screen/baseView.hpp>
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -84,11 +84,21 @@ void StartDefaultTask(void const * argument);
 void StartTaskShifting(void const * argument);
 
 /* USER CODE BEGIN PFP */
-
+void JDO_CanInit(void);
+void gearUp(void);
+void gearDown(void);
+void greenLight(void);
+void clutch(void);
 /* USER CODE END PFP */
 
 /* Private user code ---------------------------------------------------------*/
 /* USER CODE BEGIN 0 */
+CAN_FilterTypeDef	sFilterConfig;
+CAN_TxHeaderTypeDef	TxHeader;
+CAN_RxHeaderTypeDef	RxHeader;
+uint8_t TxData[8];
+uint8_t RxData[8];
+uint32_t TxMailbox;
 
 /* USER CODE END 0 */
 
@@ -137,7 +147,7 @@ int main(void)
   /* Call PreOsInit function */
   MX_TouchGFX_PreOSInit();
   /* USER CODE BEGIN 2 */
-
+  JDO_CanInit();
   /* USER CODE END 2 */
 
   /* USER CODE BEGIN RTOS_MUTEX */
@@ -945,7 +955,139 @@ static void MX_GPIO_Init(void)
 }
 
 /* USER CODE BEGIN 4 */
+void HAL_CAN_TxMailbox0CompleteCallback(CAN_HandleTypeDef *hcan)
+{
+	//HAL_GPIO_TogglePin(LED_Blue_GPIO_Port,LED_Blue_Pin);
+}
 
+void HAL_CAN_RxFifo0MsgPendingCallback(CAN_HandleTypeDef *hcan)
+{
+	if (HAL_CAN_GetRxMessage(&hcan1, CAN_RX_FIFO0, &RxHeader, RxData) != HAL_OK) {}
+	//HAL_CAN_AddTxMessage(&hcan1,&TxHeader,TxData,&TxMailbox);
+	//HAL_GPIO_TogglePin(LED_Green_GPIO_Port, LED_Green_Pin);
+	//HAL_Delay(500);
+	//if(RxHeader.StdId == 0x773) {
+	//	if(RxData[5]>=25) HAL_GPIO_WritePin(LED_Green_GPIO_Port,LED_Green_Pin,1);
+	//	else HAL_GPIO_WritePin(LED_Green_GPIO_Port,LED_Green_Pin,0);
+	//	}
+	switch(RxHeader.StdId){
+	case 0x773:
+		rpmTest = (RxData[3]<<8|RxData[4])*32767.5/65535;
+	break;
+	case 0x775:
+		speed = (RxData[0]<<8|RxData[1])*512/65536;
+	break;
+	case 0x777:
+		gear = RxData[0];
+	break;
+	case 0x77A:
+		switch(RxData[0]){
+		case 1:
+			pFuel = RxData[7]*13.107/255;
+			pOil = RxData[5]*13.107/255;
+		break;
+		case 4:
+			tOil = RxData[5]-40;
+		break;
+		case 5:
+			tWat = RxData[4]-40;
+		}
+	break;
+	}
+}
+
+void gearUp(void)
+{
+	TxHeader.StdId=0x101;
+	//TxHeader.ExtId=0x101;
+	TxHeader.RTR=CAN_RTR_DATA;
+	TxHeader.IDE=CAN_ID_STD;
+	TxHeader.DLC=1;
+	TxHeader.TransmitGlobalTime=DISABLE;
+	TxData[0]=1<<GearUp | 1<<GreenLight | clutchPressed<<CLUTCH;
+	HAL_CAN_AddTxMessage(&hcan1,&TxHeader,TxData,&TxMailbox);
+	osDelay(20);
+	while (!HAL_GPIO_ReadPin(paddleShiftUp_GPIO_Port, paddleShiftUp_Pin))
+		osDelay(5);
+	TxData[0]=0;
+	HAL_CAN_AddTxMessage(&hcan1,&TxHeader,TxData,&TxMailbox);
+}
+
+void gearDown(void)
+{
+	TxHeader.StdId=0x101;
+	//TxHeader.ExtId=0x101;
+	TxHeader.RTR=CAN_RTR_DATA;
+	TxHeader.IDE=CAN_ID_STD;
+	TxHeader.DLC=1;
+	TxHeader.TransmitGlobalTime=DISABLE;
+	TxData[0]=1<<GearDown | 1<<GreenLight | clutchPressed<<CLUTCH;
+	HAL_CAN_AddTxMessage(&hcan1,&TxHeader,TxData,&TxMailbox);
+	osDelay(20);
+	while (!HAL_GPIO_ReadPin(paddleShiftDown_GPIO_Port, paddleShiftDown_Pin))
+			osDelay(5);
+	HAL_CAN_AddTxMessage(&hcan1,&TxHeader,TxData,&TxMailbox);
+}
+
+void greenLight(void)
+{
+	TxHeader.StdId=0x101;
+	//TxHeader.ExtId=0x101;
+	TxHeader.RTR=CAN_RTR_DATA;
+	TxHeader.IDE=CAN_ID_STD;
+	TxHeader.DLC=1;
+	TxHeader.TransmitGlobalTime=DISABLE;
+	TxData[0]=1<<GreenLight;
+	HAL_CAN_AddTxMessage(&hcan1,&TxHeader,TxData,&TxMailbox);
+}
+
+void clutch(void) {
+	TxHeader.StdId=0x101;
+	//TxHeader.ExtId=0x101;
+	TxHeader.RTR=CAN_RTR_DATA;
+	TxHeader.IDE=CAN_ID_STD;
+	TxHeader.DLC=1;
+	TxHeader.TransmitGlobalTime=DISABLE;
+	if (!clutchPressed)
+		TxData[0]=1<<CLUTCH;
+	else
+		TxData[0]=0<<CLUTCH;
+	HAL_CAN_AddTxMessage(&hcan1,&TxHeader,TxData,&TxMailbox);
+	clutchPressed = !clutchPressed;
+	osDelay(20);
+	while (!HAL_GPIO_ReadPin(clutch_GPIO_Port, clutch_Pin))
+		osDelay(5);
+}
+
+
+void JDO_CanInit(void)
+{
+	/* Filter noch mal ueberpruefen!!! */
+	sFilterConfig.FilterBank=0;
+	sFilterConfig.FilterMode=CAN_FILTERMODE_IDMASK;
+	sFilterConfig.FilterScale=CAN_FILTERSCALE_32BIT;
+	sFilterConfig.FilterIdHigh=0;
+	sFilterConfig.FilterIdLow=0x0000<<5;
+	sFilterConfig.FilterMaskIdHigh=0;//0x1FFF<<5;//muss hier geshifted werden???
+	sFilterConfig.FilterMaskIdLow=0;//0x1FFF<<5;
+	sFilterConfig.FilterFIFOAssignment=CAN_RX_FIFO0;
+	sFilterConfig.FilterActivation=ENABLE;
+	sFilterConfig.SlaveStartFilterBank=14;
+	if(HAL_CAN_ConfigFilter(&hcan1,&sFilterConfig)!=HAL_OK)
+	{/* Filter configuration Error */
+	  Error_Handler();
+	}
+
+	if(HAL_CAN_Start(&hcan1)!=HAL_OK)
+	{/* Start Error */
+	  Error_Handler();
+	}
+
+	if(HAL_CAN_ActivateNotification(&hcan1,CAN_IT_RX_FIFO0_MSG_PENDING |CAN_IT_TX_MAILBOX_EMPTY)!=HAL_OK)
+	{/* Notification Error */
+	  Error_Handler();
+	}
+}
 /* USER CODE END 4 */
 
 /* USER CODE BEGIN Header_StartDefaultTask */
@@ -980,6 +1122,13 @@ void StartTaskShifting(void const * argument)
   for(;;)
   {
     osDelay(1);
+	  if (!HAL_GPIO_ReadPin(paddleShiftDown_GPIO_Port, paddleShiftDown_Pin))
+		  gearDown();
+	  if (!HAL_GPIO_ReadPin(paddleShiftUp_GPIO_Port, paddleShiftUp_Pin)){
+		  gearUp();
+	  }
+	  if (!HAL_GPIO_ReadPin(clutch_GPIO_Port, clutch_Pin))
+		  clutch();
   }
   /* USER CODE END StartTaskShifting */
 }

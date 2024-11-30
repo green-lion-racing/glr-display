@@ -2,8 +2,156 @@
   "Application": {
     "Screens": [
       {
-        "Name": "screen",
-        "Components": [],
+        "Name": "startup",
+        "CanvasBufferSize": 7200,
+        "Components": [
+          {
+            "Type": "Box",
+            "Name": "background",
+            "Width": 480,
+            "Height": 800,
+            "Color": {
+              "Red": 102,
+              "Green": 209,
+              "Blue": 4
+            }
+          },
+          {
+            "Type": "SvgImage",
+            "Name": "logo",
+            "X": 8,
+            "Y": 321,
+            "Width": 465,
+            "Height": 158,
+            "Image": "baseLogoText.svg",
+            "LockToCenter": true,
+            "ImagePositionX": 30.69999999999999,
+            "ImagePositionY": 42.8,
+            "ImageHorizontalScale": 0.4,
+            "ImageVerticalScale": 0.4,
+            "RotationCenterX": 232.5,
+            "RotationCenterY": 79.0
+          }
+        ],
+        "Interactions": [
+          {
+            "InteractionName": "switchScreen",
+            "Trigger": {
+              "Type": "TriggerOnEveryTick",
+              "TickCount": 50
+            },
+            "Action": {
+              "Type": "ActionGotoScreen",
+              "ScreenTransitionType": "ScreenTransitionCover",
+              "ScreenTransitionDirection": "East",
+              "ActionComponent": "base"
+            }
+          }
+        ]
+      },
+      {
+        "Name": "base",
+        "CanvasBufferSize": 7200,
+        "Components": [
+          {
+            "Type": "Box",
+            "Name": "background",
+            "X": 1,
+            "Width": 480,
+            "Height": 800,
+            "Color": {
+              "Red": 153,
+              "Green": 153,
+              "Blue": 153
+            }
+          },
+          {
+            "Type": "Circle",
+            "Name": "backgroundCenter",
+            "Y": 160,
+            "Width": 480,
+            "Height": 480,
+            "Color": {
+              "Red": 222,
+              "Green": 222,
+              "Blue": 222
+            },
+            "CenterX": 240.0,
+            "CenterY": 240.0,
+            "Radius": 240.0,
+            "EndAngle": 360.0,
+            "CapPrecision": "Butt"
+          },
+          {
+            "Type": "TextArea",
+            "Name": "speedUnit",
+            "X": 264,
+            "Y": 238,
+            "Width": 106,
+            "Height": 47,
+            "TextId": "__SingleUse_WE83",
+            "TextRotation": "0",
+            "AutoSize": true
+          },
+          {
+            "Type": "TextArea",
+            "Name": "speed",
+            "X": 117,
+            "Y": 191,
+            "Width": 147,
+            "Height": 91,
+            "TextId": "__SingleUse_5XVV",
+            "TextRotation": "0",
+            "Wildcard1": {
+              "TextId": "__SingleUse_GTEA",
+              "UseBuffer": true,
+              "BufferSize": 20
+            }
+          },
+          {
+            "Type": "TextArea",
+            "Name": "textArea3",
+            "X": 1,
+            "Y": 94,
+            "Width": 200,
+            "Height": 47,
+            "TextId": "__SingleUse_6QHE",
+            "TextRotation": "0",
+            "AutoSize": true
+          },
+          {
+            "Type": "TextArea",
+            "Name": "textArea2",
+            "Y": 47,
+            "Width": 200,
+            "Height": 47,
+            "TextId": "__SingleUse_32OP",
+            "TextRotation": "0",
+            "AutoSize": true
+          },
+          {
+            "Type": "TextArea",
+            "Name": "textArea1",
+            "Width": 200,
+            "Height": 47,
+            "TextId": "__SingleUse_QUFA",
+            "TextRotation": "0",
+            "AutoSize": true
+          },
+          {
+            "Type": "DigitalClock",
+            "Name": "digitalClock1",
+            "X": 286,
+            "Y": 754,
+            "Width": 194,
+            "Height": 46,
+            "TextId": "__SingleUse_8J9Y",
+            "DisplaySeconds": true,
+            "DisplayLeadingZeroForHourIndicator": true,
+            "InitialHour": 10,
+            "InitialMinute": 10
+          }
+        ],
         "Interactions": []
       }
     ],
@@ -14,7 +162,7 @@
       "Height": 480
     },
     "SelectedColorDepth": 24,
-    "StartupScreenName": "screen",
+    "StartupScreenName": "startup",
     "SelectedStartupLanguage": "GB",
     "TouchGfxPath": "../Middlewares/ST/touchgfx",
     "UIPath": ".",

@@ -4,11 +4,37 @@
     <Language Id="GB" />
   </Languages>
   <Texts>
-    <TextGroup Id="Group1" />
+    <TextGroup Id="top">
+      <Text Id="__SingleUse_32OP" Alignment="Left" TypographyId="Size40">
+        <Translation Language="GB">New Text </Translation>
+      </Text>
+      <Text Id="__SingleUse_6QHE" Alignment="Left" TypographyId="Size40">
+        <Translation Language="GB">New Text </Translation>
+      </Text>
+      <Text Id="__SingleUse_QUFA" Alignment="Left" TypographyId="Size40">
+        <Translation Language="GB">New Text </Translation>
+      </Text>
+    </TextGroup>
+    <TextGroup Id="bottom">
+      <Text Id="__SingleUse_8J9Y" Alignment="Left" TypographyId="Size40">
+        <Translation Language="GB">&lt;&gt;</Translation>
+      </Text>
+    </TextGroup>
+    <TextGroup Id="center">
+      <Text Id="__SingleUse_GTEA" Alignment="Left" TypographyId="Size90">
+        <Translation Language="GB">120</Translation>
+      </Text>
+      <Text Id="__SingleUse_5XVV" Alignment="Right" TypographyId="Size90">
+        <Translation Language="GB">&lt;value&gt;</Translation>
+      </Text>
+      <Text Id="__SingleUse_WE83" Alignment="Left" TypographyId="Size40">
+        <Translation Language="GB">km/h</Translation>
+      </Text>
+    </TextGroup>
+    <TextGroup Id="Unsorted" />
   </Texts>
   <Typographies>
-    <Typography Id="Default" Font="verdana.ttf" Size="20" Bpp="4" IsVector="no" Direction="LTR" FallbackCharacter="?" />
-    <Typography Id="Large" Font="verdana.ttf" Size="40" Bpp="4" IsVector="no" Direction="LTR" FallbackCharacter="?" />
-    <Typography Id="Small" Font="verdana.ttf" Size="10" Bpp="4" IsVector="no" Direction="LTR" FallbackCharacter="?" />
+    <Typography Id="Size40" Font="verdana.ttf" Size="40" Bpp="4" IsVector="no" Direction="LTR" FallbackCharacter="?" WidgetWildcardCharacters="0123456789 :APM" />
+    <Typography Id="Size90" Font="consola.ttf" Size="90" Bpp="4" IsVector="no" Direction="LTR" FallbackCharacter="?" WildcardCharacters="0123456789" />
   </Typographies>
 </TextDatabase>
