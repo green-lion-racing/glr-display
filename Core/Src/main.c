@@ -27,6 +27,7 @@
 #include "../Components/otm8009a/otm8009a.h"
 #include "stm32469i_discovery_sdram.h"
 #include "stm32469i_discovery_qspi.h"
+#include "global.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -75,6 +76,7 @@ const osThreadAttr_t TouchGFXTask_attributes = {
   .priority = (osPriority_t) osPriorityNormal,
 };
 /* USER CODE BEGIN PV */
+int speedSpeedSpeed = 0;
 
 /* USER CODE END PV */
 
@@ -723,6 +725,7 @@ void StartDefaultTask(void *argument)
   /* Infinite loop */
   for(;;)
   {
+	speedSpeedSpeed++;
     osDelay(100);
   }
   /* USER CODE END 5 */

@@ -3,6 +3,7 @@
 
 #include <gui_generated/base_screen/baseViewBase.hpp>
 #include <gui/base_screen/basePresenter.hpp>
+#include "global.h"
 
 class baseView : public baseViewBase
 {

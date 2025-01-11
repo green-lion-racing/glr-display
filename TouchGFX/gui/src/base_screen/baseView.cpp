@@ -19,7 +19,7 @@ void baseView::handleTickEvent()
 {
 	tickCounter++;
 
-	Unicode::snprintf(speedBuffer, SPEED_SIZE, "%i", tickCounter);
+	Unicode::snprintf(speedBuffer, SPEED_SIZE, "%i", speedSpeedSpeed);
 	speed.invalidate();
 
 	if (tickCounter > 60) // 60 ticks = 1 second
