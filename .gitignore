@@ -1,13 +1,7 @@
-/Debug
-/Drivers
-/Middlewares
-/Release
-/TouchGFX/build
-/TouchGFX/config
-/TouchGFX/generated
-/TouchGFX/simulator
-/TouchGFX/target
+TouchGFX/build/
+TouchGFX/generated/
+TouchGFX/simulator/msvs/.vs
+EWARM/
+MDK-ARM/
 
-*.ld
-.settings
-.cproject
+backup_*.ioc

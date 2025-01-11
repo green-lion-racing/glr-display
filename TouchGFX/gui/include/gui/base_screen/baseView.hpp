@@ -16,8 +16,4 @@ public:
 protected:
 };
 
-extern int test1;
-extern int test2;
-extern int test3;
-
 #endif // BASEVIEW_HPP

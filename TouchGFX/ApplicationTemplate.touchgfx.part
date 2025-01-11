@@ -1,12 +1,12 @@
 
 {
   "Application": {
-    "Name": "glr-2024e-display",
+    "Name": "glr-2024e-display-steering-wheel",
     "TouchGfxPath": "../Middlewares/ST/touchgfx",
-    "AvailableColorDepths": [ 24 ],
+    "AvailableColorDepths": [ 16 ],
     "AvailableLCDs":
     {
-      "24": "LCD24bpp"
+      "16": "LCD16bpp"
     },
     "AvailableResolutions": [
       {
@@ -19,12 +19,14 @@
     "SubFamily": "STM32F469/479",
     "Platform": "m4",
     "Toolchain": "STM32CubeIDE",
-    "ProjectFile": "../glr-2024e-display.ioc",
+    "ProjectFile": "../STM32F469I-DISCO.ioc",
     "OptionalComponentsRoot": "../Middlewares/ST/touchgfx_components",
     "OptionalComponents": [
     ],
     "AdditionalFeatures": [
+      "CWRVector",
+      "VectorFonts"
     ]
   },
-  "Version": "4.24.1"
+  "Version": "4.24.0"
 }

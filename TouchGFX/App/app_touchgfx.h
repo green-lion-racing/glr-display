@@ -2,7 +2,7 @@
   ******************************************************************************
   * File Name          : app_touchgfx.h
   ******************************************************************************
-  * This file was created by TouchGFX Generator 4.24.1. This file is only
+  * This file was created by TouchGFX Generator 4.24.0. This file is only
   * generated once! Delete this file from your project and re-generate code
   * using STM32CubeMX or change this file manually to update it.
   ******************************************************************************
@@ -46,7 +46,7 @@ extern "C" {
 void MX_TouchGFX_PreOSInit(void);
 void MX_TouchGFX_Init(void);
 void MX_TouchGFX_Process(void);
-void TouchGFX_Task(void const* argument);
+void TouchGFX_Task(void* argument);
 
 /* USER CODE BEGIN EFP */
 
