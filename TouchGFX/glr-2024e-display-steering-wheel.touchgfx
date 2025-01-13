@@ -206,7 +206,7 @@
     "SubFamily": "STM32F469/479",
     "Toolchain": "STM32CubeIDE",
     "Platform": "m4",
-    "ProjectFile": "../STM32F469I-DISCO.ioc",
+    "ProjectFile": "../glr-2024e-display-steering-wheel.ioc",
     "OptionalComponentsRoot": "../Middlewares/ST/touchgfx_components",
     "OptionalComponents": [],
     "AdditionalFeatures": [

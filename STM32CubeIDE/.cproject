@@ -274,21 +274,6 @@
     <project id="STM32F469I-DISCO.null.1960509173" name="STM32F469I-DISCO"/>
   </storageModule>
   <storageModule moduleId="org.eclipse.cdt.core.LanguageSettingsProviders"/>
-  <storageModule moduleId="scannerConfiguration">
-    <autodiscovery enabled="true" problemReportingEnabled="true" selectedProfileId=""/>
-    <scannerConfigBuildInfo instanceId="com.st.stm32cube.ide.mcu.gnu.managedbuild.config.exe.debug.1630113291;com.st.stm32cube.ide.mcu.gnu.managedbuild.config.exe.debug.1630113291.;com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.c.compiler.1847983586;com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.c.compiler.input.c.1036047372">
-      <autodiscovery enabled="false" problemReportingEnabled="true" selectedProfileId=""/>
-    </scannerConfigBuildInfo>
-    <scannerConfigBuildInfo instanceId="com.st.stm32cube.ide.mcu.gnu.managedbuild.config.exe.release.132034005;com.st.stm32cube.ide.mcu.gnu.managedbuild.config.exe.release.132034005.;com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.c.compiler.1892273616;com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.c.compiler.input.c.1751818057">
-      <autodiscovery enabled="false" problemReportingEnabled="true" selectedProfileId=""/>
-    </scannerConfigBuildInfo>
-    <scannerConfigBuildInfo instanceId="com.st.stm32cube.ide.mcu.gnu.managedbuild.config.exe.debug.1630113291;com.st.stm32cube.ide.mcu.gnu.managedbuild.config.exe.debug.1630113291.;com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.cpp.compiler.584259652;com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.cpp.compiler.input.cpp.1112311442">
-      <autodiscovery enabled="false" problemReportingEnabled="true" selectedProfileId=""/>
-    </scannerConfigBuildInfo>
-    <scannerConfigBuildInfo instanceId="com.st.stm32cube.ide.mcu.gnu.managedbuild.config.exe.release.132034005;com.st.stm32cube.ide.mcu.gnu.managedbuild.config.exe.release.132034005.;com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.cpp.compiler.1548946496;com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.cpp.compiler.input.cpp.376917327">
-      <autodiscovery enabled="false" problemReportingEnabled="true" selectedProfileId=""/>
-    </scannerConfigBuildInfo>
-  </storageModule>
   <storageModule moduleId="refreshScope" versionNumber="2">
     <configuration configurationName="Debug">
       <resource resourceType="PROJECT" workspacePath="/STM32F469I-DISCO"/>
@@ -298,4 +283,5 @@
     </configuration>
   </storageModule>
   <storageModule moduleId="org.eclipse.cdt.make.core.buildtargets"/>
+  <storageModule moduleId="scannerConfiguration"/>
 </cproject>
