@@ -109,47 +109,56 @@
             }
           },
           {
-            "Type": "TextArea",
-            "Name": "textArea3",
+            "Type": "Box",
+            "Name": "button1",
             "X": 1,
-            "Y": 94,
-            "Width": 200,
-            "Height": 47,
-            "TextId": "__SingleUse_6QHE",
-            "TextRotation": "0",
-            "AutoSize": true
+            "Y": 700,
+            "Width": 120,
+            "Height": 100,
+            "Color": {
+              "Red": 255,
+              "Green": 255,
+              "Blue": 255
+            }
           },
           {
-            "Type": "TextArea",
-            "Name": "textArea2",
-            "Y": 47,
-            "Width": 200,
-            "Height": 47,
-            "TextId": "__SingleUse_32OP",
-            "TextRotation": "0",
-            "AutoSize": true
+            "Type": "Box",
+            "Name": "button2",
+            "X": 121,
+            "Y": 700,
+            "Width": 120,
+            "Height": 100,
+            "Color": {
+              "Red": 255,
+              "Green": 255,
+              "Blue": 255
+            }
           },
           {
-            "Type": "TextArea",
-            "Name": "textArea1",
-            "Width": 200,
-            "Height": 47,
-            "TextId": "__SingleUse_QUFA",
-            "TextRotation": "0",
-            "AutoSize": true
+            "Type": "Box",
+            "Name": "button3",
+            "X": 241,
+            "Y": 700,
+            "Width": 120,
+            "Height": 100,
+            "Color": {
+              "Red": 255,
+              "Green": 255,
+              "Blue": 255
+            }
           },
           {
-            "Type": "DigitalClock",
-            "Name": "digitalClock1",
-            "X": 286,
-            "Y": 754,
-            "Width": 194,
-            "Height": 46,
-            "TextId": "__SingleUse_8J9Y",
-            "DisplaySeconds": true,
-            "DisplayLeadingZeroForHourIndicator": true,
-            "InitialHour": 10,
-            "InitialMinute": 10
+            "Type": "Box",
+            "Name": "button4",
+            "X": 361,
+            "Y": 700,
+            "Width": 120,
+            "Height": 100,
+            "Color": {
+              "Red": 255,
+              "Green": 255,
+              "Blue": 255
+            }
           }
         ],
         "Interactions": []

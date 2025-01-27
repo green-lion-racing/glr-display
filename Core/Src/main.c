@@ -78,8 +78,11 @@ const osThreadAttr_t TouchGFXTask_attributes = {
   .priority = (osPriority_t) osPriorityNormal,
 };
 /* USER CODE BEGIN PV */
-int speedSpeedSpeed = 0;
-
+int globalSpeed = 0;
+int globalButton1 = 0;
+int globalButton2 = 0;
+int globalButton3 = 0;
+int globalButton4 = 0;
 /* USER CODE END PV */
 
 /* Private function prototypes -----------------------------------------------*/
@@ -102,7 +105,12 @@ extern void TouchGFX_Task(void *argument);
 
 /* Private user code ---------------------------------------------------------*/
 /* USER CODE BEGIN 0 */
-
+CAN_FilterTypeDef sFilterConfig;
+CAN_TxHeaderTypeDef TxHeader;
+CAN_RxHeaderTypeDef RxHeader;
+uint8_t TxData[8];
+uint8_t RxData[8];
+uint32_t TxMailbox;
 /* USER CODE END 0 */
 
 /**
@@ -738,6 +746,18 @@ static void MX_GPIO_Init(void)
   GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_VERY_HIGH;
   HAL_GPIO_Init(GPIOA, &GPIO_InitStruct);
 
+  /*Configure GPIO pin : button4_Pin */
+  GPIO_InitStruct.Pin = button4_Pin;
+  GPIO_InitStruct.Mode = GPIO_MODE_INPUT;
+  GPIO_InitStruct.Pull = GPIO_PULLDOWN;
+  HAL_GPIO_Init(button4_GPIO_Port, &GPIO_InitStruct);
+
+  /*Configure GPIO pins : button2_Pin button3_Pin */
+  GPIO_InitStruct.Pin = button2_Pin|button3_Pin;
+  GPIO_InitStruct.Mode = GPIO_MODE_INPUT;
+  GPIO_InitStruct.Pull = GPIO_PULLDOWN;
+  HAL_GPIO_Init(GPIOC, &GPIO_InitStruct);
+
   /*Configure GPIO pin : PH7 */
   GPIO_InitStruct.Pin = GPIO_PIN_7;
   GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_OD;
@@ -745,12 +765,36 @@ static void MX_GPIO_Init(void)
   GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_VERY_HIGH;
   HAL_GPIO_Init(GPIOH, &GPIO_InitStruct);
 
+  /*Configure GPIO pin : button1_Pin */
+  GPIO_InitStruct.Pin = button1_Pin;
+  GPIO_InitStruct.Mode = GPIO_MODE_INPUT;
+  GPIO_InitStruct.Pull = GPIO_PULLDOWN;
+  HAL_GPIO_Init(button1_GPIO_Port, &GPIO_InitStruct);
+
 /* USER CODE BEGIN MX_GPIO_Init_2 */
 /* USER CODE END MX_GPIO_Init_2 */
 }
 
 /* USER CODE BEGIN 4 */
+void buttons(int button1, int button2, int button3, int button4) {
+  if (button1 != globalButton1 ||
+      button2 != globalButton2 ||
+      button3 != globalButton3 ||
+      button4 != globalButton4) {
+    globalButton1 = button1;
+    globalButton2 = button2;
+    globalButton3 = button3;
+    globalButton4 = button4;
 
+    TxHeader.StdId = 0x404;
+    TxHeader.RTR = CAN_RTR_DATA;
+    TxHeader.DLC = 1;
+    TxHeader.TransmitGlobalTime=DISABLE;
+    TxData[0] = 0;
+    TxData[0] = button4 << 3 | button3 << 2 | button2 << 1 | button1;
+    HAL_CAN_AddTxMessage(&hcan2, &TxHeader, TxData, &TxMailbox);
+  }
+}
 /* USER CODE END 4 */
 
 /* USER CODE BEGIN Header_StartDefaultTask */
@@ -766,8 +810,15 @@ void StartDefaultTask(void *argument)
   /* Infinite loop */
   for(;;)
   {
-	speedSpeedSpeed++;
-    osDelay(100);
+  osDelay(1);
+
+  buttons(
+    HAL_GPIO_ReadPin(button1_GPIO_Port, button1_Pin),
+    HAL_GPIO_ReadPin(button2_GPIO_Port, button2_Pin),
+    HAL_GPIO_ReadPin(button3_GPIO_Port, button3_Pin),
+    HAL_GPIO_ReadPin(button4_GPIO_Port, button4_Pin)
+  );
+  globalSpeed++;
   }
   /* USER CODE END 5 */
 }

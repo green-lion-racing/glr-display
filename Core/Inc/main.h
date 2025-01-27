@@ -62,10 +62,18 @@ void Error_Handler(void);
 #define MCU_ACTIVE_GPIO_Port GPIOG
 #define FRAME_RATE_Pin GPIO_PIN_1
 #define FRAME_RATE_GPIO_Port GPIOA
+#define button4_Pin GPIO_PIN_4
+#define button4_GPIO_Port GPIOA
+#define button2_Pin GPIO_PIN_4
+#define button2_GPIO_Port GPIOC
 #define VSYNC_FREQ_Pin GPIO_PIN_2
 #define VSYNC_FREQ_GPIO_Port GPIOA
 #define RENDER_TIME_Pin GPIO_PIN_6
 #define RENDER_TIME_GPIO_Port GPIOA
+#define button3_Pin GPIO_PIN_5
+#define button3_GPIO_Port GPIOC
+#define button1_Pin GPIO_PIN_1
+#define button1_GPIO_Port GPIOB
 
 /* USER CODE BEGIN Private defines */
 
