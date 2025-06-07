@@ -2,6 +2,7 @@ TouchGFX/build/
 TouchGFX/generated/
 TouchGFX/simulator/msvs/.vs
 STM32CubeIDE/.settings
+STM32CubeIDE/Debug
 EWARM/
 MDK-ARM/
 
