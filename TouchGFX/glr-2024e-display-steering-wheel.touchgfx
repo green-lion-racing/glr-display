@@ -44,14 +44,13 @@
               "Type": "ActionGotoScreen",
               "ScreenTransitionType": "ScreenTransitionCover",
               "ScreenTransitionDirection": "East",
-              "ActionComponent": "base"
+              "ActionComponent": "battery"
             }
           }
         ]
       },
       {
         "Name": "base",
-        "CanvasBufferSize": 7200,
         "Components": [
           {
             "Type": "Box",
@@ -60,33 +59,16 @@
             "Width": 480,
             "Height": 800,
             "Color": {
-              "Red": 153,
-              "Green": 153,
-              "Blue": 153
+              "Red": 255,
+              "Green": 255,
+              "Blue": 255
             }
-          },
-          {
-            "Type": "Circle",
-            "Name": "backgroundCenter",
-            "Y": 160,
-            "Width": 480,
-            "Height": 480,
-            "Color": {
-              "Red": 222,
-              "Green": 222,
-              "Blue": 222
-            },
-            "CenterX": 240.0,
-            "CenterY": 240.0,
-            "Radius": 240.0,
-            "EndAngle": 360.0,
-            "CapPrecision": "Butt"
           },
           {
             "Type": "TextArea",
             "Name": "speedUnit",
-            "X": 264,
-            "Y": 238,
+            "X": 261,
+            "Y": 47,
             "Width": 106,
             "Height": 47,
             "TextId": "__SingleUse_WE83",
@@ -96,8 +78,7 @@
           {
             "Type": "TextArea",
             "Name": "speed",
-            "X": 117,
-            "Y": 191,
+            "X": 114,
             "Width": 147,
             "Height": 91,
             "TextId": "__SingleUse_5XVV",
@@ -159,6 +140,90 @@
               "Green": 255,
               "Blue": 255
             }
+          }
+        ],
+        "Interactions": []
+      },
+      {
+        "Name": "battery",
+        "Components": [
+          {
+            "Type": "Box",
+            "Name": "background",
+            "Width": 480,
+            "Height": 800,
+            "Color": {
+              "Red": 255,
+              "Green": 255,
+              "Blue": 255
+            }
+          },
+          {
+            "Type": "TextArea",
+            "Name": "module1",
+            "Y": 120,
+            "Width": 96,
+            "Height": 20,
+            "TextId": "__SingleUse_DF1V",
+            "TextRotation": "0"
+          },
+          {
+            "Type": "TextArea",
+            "Name": "module2",
+            "X": 96,
+            "Y": 120,
+            "Width": 96,
+            "Height": 20,
+            "TextId": "__SingleUse_71M4",
+            "TextRotation": "0"
+          },
+          {
+            "Type": "TextArea",
+            "Name": "module3",
+            "X": 192,
+            "Y": 120,
+            "Width": 96,
+            "Height": 20,
+            "TextId": "__SingleUse_ZQ9Z",
+            "TextRotation": "0"
+          },
+          {
+            "Type": "TextArea",
+            "Name": "cellVoltageOverview",
+            "Y": 160,
+            "Width": 480,
+            "Height": 20,
+            "TextId": "__SingleUse_4TDL",
+            "TextRotation": "0"
+          },
+          {
+            "Type": "TextArea",
+            "Name": "cellTemperatureOverview",
+            "Y": 440,
+            "Width": 480,
+            "Height": 20,
+            "TextId": "__SingleUse_OE4T",
+            "TextRotation": "0"
+          },
+          {
+            "Type": "TextArea",
+            "Name": "module4",
+            "X": 288,
+            "Y": 120,
+            "Width": 96,
+            "Height": 20,
+            "TextId": "__SingleUse_EP31",
+            "TextRotation": "0"
+          },
+          {
+            "Type": "TextArea",
+            "Name": "module5",
+            "X": 384,
+            "Y": 120,
+            "Width": 96,
+            "Height": 20,
+            "TextId": "__SingleUse_ZSCW",
+            "TextRotation": "0"
           }
         ],
         "Interactions": []

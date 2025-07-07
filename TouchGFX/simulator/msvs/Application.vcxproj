@@ -27,6 +27,9 @@
     <ClCompile Include="..\..\gui\src\startup_screen\startupPresenter.cpp"/>
     <ClCompile Include="..\..\gui\src\startup_screen\startupView.cpp"/>
     <ClCompile Include="..\..\generated\gui_generated\src\startup_screen\startupViewBase.cpp"/>
+    <ClCompile Include="..\..\gui\src\battery_screen\batteryPresenter.cpp"/>
+    <ClCompile Include="..\..\gui\src\battery_screen\batteryView.cpp"/>
+    <ClCompile Include="..\..\generated\gui_generated\src\battery_screen\batteryViewBase.cpp"/>
   </ItemGroup>
   <ItemGroup>
     <None Include="$(ApplicationRoot)\assets\texts\texts.xml"/>
@@ -183,6 +186,9 @@
     <ClInclude Include="..\..\gui\include\gui\startup_screen\startupPresenter.hpp"/>
     <ClInclude Include="..\..\gui\include\gui\startup_screen\startupView.hpp"/>
     <ClInclude Include="..\..\generated\gui_generated\include\gui_generated\startup_screen\startupViewBase.hpp"/>
+    <ClInclude Include="..\..\gui\include\gui\battery_screen\batteryPresenter.hpp"/>
+    <ClInclude Include="..\..\gui\include\gui\battery_screen\batteryView.hpp"/>
+    <ClInclude Include="..\..\generated\gui_generated\include\gui_generated\battery_screen\batteryViewBase.hpp"/>
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="$(ApplicationRoot)\generated\simulator\touchgfx.rc"/>

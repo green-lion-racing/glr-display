@@ -196,6 +196,18 @@
     <Filter Include="Header Files\generated\gui_generated\startup_screen">
       <UniqueIdentifier>D3312EFF-6EC5-1F93-9CFE-A1D326F76626</UniqueIdentifier>
     </Filter>
+    <Filter Include="Header Files\gui\battery_screen">
+      <UniqueIdentifier>A9CA8E70-FFF5-6438-0E3B-E8544ED5AD1E</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\gui\battery_screen">
+      <UniqueIdentifier>7DCC8A63-2A6A-CFFF-8EEC-FA965407E591</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\generated\gui_generated\battery_screen">
+      <UniqueIdentifier>AE4F7081-04E2-364F-5FBD-1F769DB5E9CC</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Header Files\generated\gui_generated\battery_screen">
+      <UniqueIdentifier>A4C15533-AD60-9CEB-2E8D-A78D1E942BFE</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="$(TouchGFXReleasePath)\framework\source\platform\driver\touch\SDL2TouchController.cpp">
@@ -245,6 +257,15 @@
     </ClCompile>
     <ClCompile Include="..\..\generated\gui_generated\src\startup_screen\startupViewBase.cpp">
       <Filter>Source Files\generated\gui_generated\startup_screen</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\gui\src\battery_screen\batteryPresenter.cpp">
+      <Filter>Source Files\gui\battery_screen</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\gui\src\battery_screen\batteryView.cpp">
+      <Filter>Source Files\gui\battery_screen</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\generated\gui_generated\src\battery_screen\batteryViewBase.cpp">
+      <Filter>Source Files\generated\gui_generated\battery_screen</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -705,6 +726,15 @@
     </ClInclude>
     <ClInclude Include="..\..\generated\gui_generated\include\gui_generated\startup_screen\startupViewBase.hpp">
       <Filter>Header Files\generated\gui_generated\startup_screen</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\gui\include\gui\battery_screen\batteryPresenter.hpp">
+      <Filter>Header Files\gui\battery_screen</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\gui\include\gui\battery_screen\batteryView.hpp">
+      <Filter>Header Files\gui\battery_screen</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\generated\gui_generated\include\gui_generated\battery_screen\batteryViewBase.hpp">
+      <Filter>Header Files\generated\gui_generated\battery_screen</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>

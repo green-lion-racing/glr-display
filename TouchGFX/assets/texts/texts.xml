@@ -4,9 +4,7 @@
     <Language Id="GB" />
   </Languages>
   <Texts>
-    <TextGroup Id="top" />
-    <TextGroup Id="bottom" />
-    <TextGroup Id="center">
+    <TextGroup Id="base">
       <Text Id="__SingleUse_GTEA" Alignment="Left" TypographyId="Size90">
         <Translation Language="GB">120</Translation>
       </Text>
@@ -17,9 +15,39 @@
         <Translation Language="GB">km/h</Translation>
       </Text>
     </TextGroup>
+    <TextGroup Id="battery">
+      <Text Id="CELL_TEMP_TEXT" Alignment="Center" TypographyId="Size20">
+        <Translation Language="GB" Alignment="Center">°C</Translation>
+      </Text>
+      <Text Id="CELL_VOLTAGE_TEXT" Alignment="Center" TypographyId="Size20">
+        <Translation Language="GB" Alignment="Center">V</Translation>
+      </Text>
+      <Text Id="__SingleUse_OE4T" Alignment="Center" TypographyId="Size20">
+        <Translation Language="GB">Cell Temperature Overview</Translation>
+      </Text>
+      <Text Id="__SingleUse_4TDL" Alignment="Center" TypographyId="Size20">
+        <Translation Language="GB">Cell Voltage Overview</Translation>
+      </Text>
+      <Text Id="__SingleUse_ZSCW" Alignment="Center" TypographyId="Size20">
+        <Translation Language="GB">Module 5</Translation>
+      </Text>
+      <Text Id="__SingleUse_EP31" Alignment="Center" TypographyId="Size20">
+        <Translation Language="GB">Module 4</Translation>
+      </Text>
+      <Text Id="__SingleUse_ZQ9Z" Alignment="Center" TypographyId="Size20">
+        <Translation Language="GB">Module 3</Translation>
+      </Text>
+      <Text Id="__SingleUse_71M4" Alignment="Center" TypographyId="Size20">
+        <Translation Language="GB">Module 2</Translation>
+      </Text>
+      <Text Id="__SingleUse_DF1V" Alignment="Center" TypographyId="Size20">
+        <Translation Language="GB">Module 1</Translation>
+      </Text>
+    </TextGroup>
     <TextGroup Id="Unsorted" />
   </Texts>
   <Typographies>
+    <Typography Id="Size20" Font="verdana.ttf" Size="15" Bpp="4" IsVector="no" Direction="LTR" FallbackCharacter="?" />
     <Typography Id="Size40" Font="verdana.ttf" Size="40" Bpp="4" IsVector="no" Direction="LTR" FallbackCharacter="?" />
     <Typography Id="Size90" Font="consola.ttf" Size="90" Bpp="4" IsVector="no" Direction="LTR" FallbackCharacter="?" WildcardCharacters="0123456789" />
   </Typographies>
