@@ -11,6 +11,12 @@ public:
     virtual ~batteryView() {}
     virtual void setupScreen();
     virtual void tearDownScreen();
+
+    void updateVoltageCell(int index, int voltage_mV);
+    void updateTemperatureCell(int index, int temperature_dC);
+
+    // Test function to fill all voltage and temperature cells with random values
+    void testFillRandomValues();
 protected:
 };
 
