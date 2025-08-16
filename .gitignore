@@ -6,4 +6,7 @@ STM32CubeIDE/Debug
 EWARM/
 MDK-ARM/
 Middlewares/ST/touchgfx_backup*/
+.settings/
+
+*Debug.launch
 backup_*.ioc

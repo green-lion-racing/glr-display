@@ -47,6 +47,7 @@
 /* USER CODE END PM */
 
 /* Private variables ---------------------------------------------------------*/
+CAN_HandleTypeDef hcan1;
 CAN_HandleTypeDef hcan2;
 
 CRC_HandleTypeDef hcrc;
@@ -95,7 +96,8 @@ static void MX_FMC_Init(void);
 static void MX_LTDC_Init(void);
 static void MX_QUADSPI_Init(void);
 static void MX_I2C1_Init(void);
-static void MX_CAN2_Init(void);
+static void MX_CAN2_Init(void); // make sure to uses PB5 -> CAN2_RX & PB13 -> CAN2_TX when using the CAN Shield for the STM32
+static void MX_CAN1_Init(void); //CAN1 needs to be initialised in order for CAN2 to work because it shares Registers, Clock ...
 void StartDefaultTask(void *argument);
 extern void TouchGFX_Task(void *argument);
 
@@ -105,12 +107,54 @@ extern void TouchGFX_Task(void *argument);
 
 /* Private user code ---------------------------------------------------------*/
 /* USER CODE BEGIN 0 */
+
+
+
 CAN_FilterTypeDef sFilterConfig;
-CAN_TxHeaderTypeDef TxHeader;
+CAN_TxHeaderTypeDef TxHeader; // needs to be initialised globaly for the use of buttons
 CAN_RxHeaderTypeDef RxHeader;
 uint8_t TxData[8];
 uint8_t RxData[8];
-uint32_t TxMailbox;
+uint32_t TxMailbox; // mailbox-index
+volatile uint32_t rx_count = 0;
+volatile uint32_t last_can_error = 0;
+
+
+/* RX interrupt callback: called by HAL when a message arrives and
+   CAN_IT_RX_FIFO0_MSG_PENDING is enabled and the IRQ is correctly wired.
+   "CAN2 RX0 Interrupts" needs to be enabled in NVIC Settings*/
+
+void HAL_CAN_RxFifo0MsgPendingCallback(CAN_HandleTypeDef *hcan)    // RX-Interrupt-Callback for FIFO0
+{
+    if (hcan->Instance != CAN2) return;
+    if (HAL_CAN_GetRxMessage(hcan, CAN_RX_FIFO0, &RxHeader, RxData) == HAL_OK) {
+        rx_count++;
+        globalSpeed++;
+    }
+}
+
+/* Error interrupt callback: called on CAN error conditions when error interrupts are enabled. */
+
+void HAL_CAN_ErrorCallback(CAN_HandleTypeDef *hcan)
+{
+    if (hcan->Instance != CAN2) return;
+    last_can_error = HAL_CAN_GetError(hcan);
+}
+
+/* FreeRTOS task that periodically sends a CAN frame.
+   Requires HAL_CAN_Start(&hcan2) beforehand; does not use interrupts */
+
+void CANTxTask(void *arg) {
+  CAN_TxHeaderTypeDef tx = { .IDE=CAN_ID_STD, .StdId=0x123, .RTR=CAN_RTR_DATA, .DLC=4 };
+  uint8_t payload[4] = {0x11,0x22,0x33,0x44};
+  uint32_t mbox;
+  for (;;) {
+    payload[3]++;
+    if (HAL_CAN_GetTxMailboxesFreeLevel(&hcan2) > 0)
+      HAL_CAN_AddTxMessage(&hcan2, &tx, payload, &mbox);
+    osDelay(100);
+  }
+}
 /* USER CODE END 0 */
 
 /**
@@ -150,10 +194,58 @@ int main(void)
   MX_QUADSPI_Init();
   MX_I2C1_Init();
   MX_CAN2_Init();
+  MX_CAN1_Init();
   MX_TouchGFX_Init();
   /* Call PreOsInit function */
   MX_TouchGFX_PreOSInit();
   /* USER CODE BEGIN 2 */
+
+  /*  Configuration of the acceptance filter so the Controller actually receives frames.
+   *  This setup uses 32-bit mask mode and opens the filter completely
+   *  this way every ID will pass through to FIFO0
+   *  Its important to insure that CAN1 is enabled because the filter block lives under CAN1 */
+
+
+  CAN_FilterTypeDef f = {0};
+   f.FilterActivation = ENABLE;
+   f.FilterMode = CAN_FILTERMODE_IDMASK;
+   f.FilterScale = CAN_FILTERSCALE_32BIT;
+   f.FilterIdHigh = 0;
+   f.FilterIdLow = 0;
+   f.FilterMaskIdHigh = 0;
+   f.FilterMaskIdLow = 0;
+   f.FilterFIFOAssignment = CAN_FILTER_FIFO0;
+   f.SlaveStartFilterBank = 14;     // 0 .. 13 CAN1, from 14 CAN2
+   f.FilterBank = 14;
+   HAL_CAN_ConfigFilter(&hcan2, &f);
+
+   /* Start the CAN peripheral and enable the interrupts  */
+
+   HAL_CAN_Start(&hcan2);
+   HAL_CAN_ActivateNotification(&hcan2,
+       CAN_IT_RX_FIFO0_MSG_PENDING | CAN_IT_BUSOFF | CAN_IT_ERROR | CAN_IT_LAST_ERROR_CODE);
+
+   /* Set a sane priority for the RX IRQ.
+    * IRQ needs to be enabled */
+
+   HAL_NVIC_SetPriority(CAN2_RX0_IRQn, 5, 0);
+   HAL_NVIC_EnableIRQ(CAN2_RX0_IRQn);
+
+
+   /* this represents a simple test frame which is send out below to verify the bus */
+
+   CAN_TxHeaderTypeDef tx = {0};
+   uint8_t payload[4] = {0x11, 0x22, 0x33, 0x44};
+   uint32_t mbox;
+   tx.IDE  = CAN_ID_STD;
+   tx.StdId= 0x123;
+   tx.RTR  = CAN_RTR_DATA;
+   tx.DLC  = 4;
+
+   /* Queue the frame for transmission*/
+   if (HAL_CAN_AddTxMessage(&hcan2, &tx, payload, &mbox) != HAL_OK) {
+
+   }
 
   /* USER CODE END 2 */
 
@@ -184,7 +276,11 @@ int main(void)
   TouchGFXTaskHandle = osThreadNew(TouchGFX_Task, NULL, &TouchGFXTask_attributes);
 
   /* USER CODE BEGIN RTOS_THREADS */
-  /* add threads, ... */
+  // Tasks VOR osKernelStart() anlegen:
+
+  /*  A task for the transmission is created*/
+
+  osThreadNew(CANTxTask, NULL, &(osThreadAttr_t){ .name="CANTx", .stack_size=512, .priority=osPriorityNormal });
   /* USER CODE END RTOS_THREADS */
 
   /* USER CODE BEGIN RTOS_EVENTS */
@@ -258,6 +354,43 @@ void SystemClock_Config(void)
   {
     Error_Handler();
   }
+}
+
+/**
+  * @brief CAN1 Initialization Function
+  * @param None
+  * @retval None
+  */
+static void MX_CAN1_Init(void)
+{
+
+  /* USER CODE BEGIN CAN1_Init 0 */
+
+  /* USER CODE END CAN1_Init 0 */
+
+  /* USER CODE BEGIN CAN1_Init 1 */
+
+  /* USER CODE END CAN1_Init 1 */
+  hcan1.Instance = CAN1;
+  hcan1.Init.Prescaler = 16;
+  hcan1.Init.Mode = CAN_MODE_NORMAL;
+  hcan1.Init.SyncJumpWidth = CAN_SJW_1TQ;
+  hcan1.Init.TimeSeg1 = CAN_BS1_1TQ;
+  hcan1.Init.TimeSeg2 = CAN_BS2_1TQ;
+  hcan1.Init.TimeTriggeredMode = DISABLE;
+  hcan1.Init.AutoBusOff = DISABLE;
+  hcan1.Init.AutoWakeUp = DISABLE;
+  hcan1.Init.AutoRetransmission = DISABLE;
+  hcan1.Init.ReceiveFifoLocked = DISABLE;
+  hcan1.Init.TransmitFifoPriority = DISABLE;
+  if (HAL_CAN_Init(&hcan1) != HAL_OK)
+  {
+    Error_Handler();
+  }
+  /* USER CODE BEGIN CAN1_Init 2 */
+
+  /* USER CODE END CAN1_Init 2 */
+
 }
 
 /**
@@ -705,12 +838,12 @@ static void MX_GPIO_Init(void)
   __HAL_RCC_GPIOB_CLK_ENABLE();
   __HAL_RCC_GPIOG_CLK_ENABLE();
   __HAL_RCC_GPIOD_CLK_ENABLE();
+  __HAL_RCC_GPIOA_CLK_ENABLE();
   __HAL_RCC_GPIOI_CLK_ENABLE();
   __HAL_RCC_GPIOF_CLK_ENABLE();
   __HAL_RCC_GPIOK_CLK_ENABLE();
   __HAL_RCC_GPIOH_CLK_ENABLE();
   __HAL_RCC_GPIOC_CLK_ENABLE();
-  __HAL_RCC_GPIOA_CLK_ENABLE();
   __HAL_RCC_GPIOJ_CLK_ENABLE();
 
   /*Configure GPIO pin Output Level */
@@ -818,7 +951,7 @@ void StartDefaultTask(void *argument)
     HAL_GPIO_ReadPin(button3_GPIO_Port, button3_Pin),
     HAL_GPIO_ReadPin(button4_GPIO_Port, button4_Pin)
   );
-  globalSpeed++;
+  //globalSpeed++;
   }
   /* USER CODE END 5 */
 }
