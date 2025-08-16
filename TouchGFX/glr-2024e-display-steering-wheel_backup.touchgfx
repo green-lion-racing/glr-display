@@ -1,0 +1,293 @@
+{
+  "Application": {
+    "Screens": [
+      {
+        "Name": "startup",
+        "CanvasBufferSize": 7200,
+        "Components": [
+          {
+            "Type": "Box",
+            "Name": "background",
+            "Width": 480,
+            "Height": 800,
+            "Color": {
+              "Red": 102,
+              "Green": 209,
+              "Blue": 4
+            }
+          },
+          {
+            "Type": "SvgImage",
+            "Name": "logo",
+            "X": 8,
+            "Y": 321,
+            "Width": 465,
+            "Height": 158,
+            "Image": "baseLogoText.svg",
+            "LockToCenter": true,
+            "ImagePositionX": 30.69999999999999,
+            "ImagePositionY": 42.8,
+            "ImageHorizontalScale": 0.4,
+            "ImageVerticalScale": 0.4,
+            "RotationCenterX": 232.5,
+            "RotationCenterY": 79.0
+          }
+        ],
+        "Interactions": [
+          {
+            "InteractionName": "switchScreen",
+            "Trigger": {
+              "Type": "TriggerOnEveryTick",
+              "TickCount": 50
+            },
+            "Action": {
+              "Type": "ActionGotoScreen",
+              "ScreenTransitionType": "ScreenTransitionCover",
+              "ScreenTransitionDirection": "East",
+              "ActionComponent": "battery"
+            }
+          }
+        ]
+      },
+      {
+        "Name": "base",
+        "Components": [
+          {
+            "Type": "Box",
+            "Name": "background",
+            "X": 1,
+            "Width": 480,
+            "Height": 800,
+            "Color": {
+              "Red": 255,
+              "Green": 255,
+              "Blue": 255
+            }
+          },
+          {
+            "Type": "TextArea",
+            "Name": "speedUnit",
+            "X": 261,
+            "Y": 47,
+            "Width": 106,
+            "Height": 47,
+            "TextId": "__SingleUse_WE83",
+            "TextRotation": "0",
+            "AutoSize": true
+          },
+          {
+            "Type": "TextArea",
+            "Name": "speed",
+            "X": 114,
+            "Width": 147,
+            "Height": 91,
+            "TextId": "__SingleUse_5XVV",
+            "TextRotation": "0",
+            "Wildcard1": {
+              "TextId": "__SingleUse_GTEA",
+              "UseBuffer": true,
+              "BufferSize": 20
+            }
+          },
+          {
+            "Type": "Box",
+            "Name": "button1",
+            "X": 1,
+            "Y": 700,
+            "Width": 120,
+            "Height": 100,
+            "Color": {
+              "Red": 255,
+              "Green": 255,
+              "Blue": 255
+            }
+          },
+          {
+            "Type": "Box",
+            "Name": "button2",
+            "X": 121,
+            "Y": 700,
+            "Width": 120,
+            "Height": 100,
+            "Color": {
+              "Red": 255,
+              "Green": 255,
+              "Blue": 255
+            }
+          },
+          {
+            "Type": "Box",
+            "Name": "button3",
+            "X": 241,
+            "Y": 700,
+            "Width": 120,
+            "Height": 100,
+            "Color": {
+              "Red": 255,
+              "Green": 255,
+              "Blue": 255
+            }
+          },
+          {
+            "Type": "Box",
+            "Name": "button4",
+            "X": 361,
+            "Y": 700,
+            "Width": 120,
+            "Height": 100,
+            "Color": {
+              "Red": 255,
+              "Green": 255,
+              "Blue": 255
+            }
+          }
+        ],
+        "Interactions": []
+      },
+      {
+        "Name": "battery",
+        "Components": [
+          {
+            "Type": "Box",
+            "Name": "background",
+            "Width": 480,
+            "Height": 800,
+            "Color": {
+              "Red": 255,
+              "Green": 255,
+              "Blue": 255
+            }
+          },
+          {
+            "Type": "TextArea",
+            "Name": "module1",
+            "Y": 120,
+            "Width": 96,
+            "Height": 20,
+            "TextId": "__SingleUse_DF1V",
+            "TextRotation": "0"
+          },
+          {
+            "Type": "TextArea",
+            "Name": "module2",
+            "X": 96,
+            "Y": 120,
+            "Width": 96,
+            "Height": 20,
+            "TextId": "__SingleUse_71M4",
+            "TextRotation": "0"
+          },
+          {
+            "Type": "TextArea",
+            "Name": "module3",
+            "X": 192,
+            "Y": 120,
+            "Width": 96,
+            "Height": 20,
+            "TextId": "__SingleUse_ZQ9Z",
+            "TextRotation": "0"
+          },
+          {
+            "Type": "TextArea",
+            "Name": "cellVoltageOverview",
+            "Y": 160,
+            "Width": 480,
+            "Height": 20,
+            "TextId": "__SingleUse_4TDL",
+            "TextRotation": "0"
+          },
+          {
+            "Type": "TextArea",
+            "Name": "cellTemperatureOverview",
+            "Y": 440,
+            "Width": 480,
+            "Height": 20,
+            "TextId": "__SingleUse_OE4T",
+            "TextRotation": "0"
+          },
+          {
+            "Type": "TextArea",
+            "Name": "module4",
+            "X": 288,
+            "Y": 120,
+            "Width": 96,
+            "Height": 20,
+            "TextId": "__SingleUse_EP31",
+            "TextRotation": "0"
+          },
+          {
+            "Type": "TextArea",
+            "Name": "module5",
+            "X": 384,
+            "Y": 120,
+            "Width": 96,
+            "Height": 20,
+            "TextId": "__SingleUse_ZSCW",
+            "TextRotation": "0"
+          }
+        ],
+        "Interactions": []
+      }
+    ],
+    "CustomContainerDefinitions": [],
+    "Name": "glr-2024e-display-steering-wheel",
+    "Resolution": {
+      "Width": 800,
+      "Height": 480
+    },
+    "SelectedColorDepth": 16,
+    "StartupScreenName": "battery",
+    "SelectedStartupLanguage": "GB",
+    "TouchGfxPath": "../Middlewares/ST/touchgfx",
+    "UIPath": ".",
+    "AvailableColorDepths": [
+      16
+    ],
+    "AvailableLCDs": {
+      "24": "LCD24bpp",
+      "16": "LCD16bpp"
+    },
+    "AvailableSections": [
+      "ExtFlashSection",
+      "IntFlashSection"
+    ],
+    "AvailableResolutions": [
+      {
+        "Width": 800,
+        "Height": 480
+      }
+    ],
+    "PhysicalButtons": [],
+    "FrameworkFeatures": {
+      "LCD16bpp": {
+        "Id": "LCD16bpp",
+        "IsEnabled": true
+      }
+    },
+    "GenerateAssetsCommand": "make -f simulator/gcc/Makefile assets -j8",
+    "PostGenerateCommand": "touchgfx update_project --project-file=simulator/msvs/Application.vcxproj",
+    "PostGenerateTargetCommand": "touchgfx update_project",
+    "CompileSimulatorCommand": "make -f simulator/gcc/Makefile -j8",
+    "RunSimulatorCommand": "build\\bin\\simulator.exe",
+    "CompileTargetCommandOverride": "make -f ../gcc/Makefile -j10",
+    "FlashTargetCommandOverride": "make -f ../gcc/Makefile -j10 flash",
+    "LandscapeSkinX": 0,
+    "LandscapeSkinY": 0,
+    "PortraitSkinX": 0,
+    "PortraitSkinY": 0,
+    "DisplayOrientation": "Portrait",
+    "Family": "STM32F4",
+    "SubFamily": "STM32F469/479",
+    "Toolchain": "STM32CubeIDE",
+    "Platform": "m4",
+    "ProjectFile": "../glr-2024e-display-steering-wheel.ioc",
+    "OptionalComponentsRoot": "../Middlewares/ST/touchgfx_components",
+    "OptionalComponents": [],
+    "AdditionalFeatures": [
+      "CWRVector",
+      "VectorFonts"
+    ]
+  },
+  "Version": "4.24.1",
+  "CreatedBy": "4.24.1"
+}
