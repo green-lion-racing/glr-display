@@ -7,13 +7,35 @@
 
 #ifndef APPLICATION_USER_GLOBAL_H_
 #define APPLICATION_USER_GLOBAL_H_
+// zum display testen //
+#include <stdint.h>
 
-
+#ifdef __cplusplus
+extern "C" {
+#endif
+// -------------------//
 extern int globalSpeed;
 extern int globalButton1;
 extern int globalButton2;
 extern int globalButton3;
 extern int globalButton4;
+
+// ------- CAN/GUI-Schnittstelle -------
+// IDs wie im Sender
+#define BASE_CAN_ID        0x0000B000u
+
+//  Zellen,gültige Temperaturen
+#define DISPLAY_CELL_COUNT 120
+#define DISPLAY_TEMP_COUNT 100
+
+// Werte, die der RX-IRQ füllt und die GUI liest
+extern volatile int     g_voltage_mV[DISPLAY_CELL_COUNT];
+extern volatile int     g_temperature_dC[DISPLAY_TEMP_COUNT];
+extern volatile uint8_t g_cell_dirty[DISPLAY_CELL_COUNT];
+
+#ifdef __cplusplus
+}
+#endif
 
 
 #endif /* APPLICATION_USER_GLOBAL_H_ */

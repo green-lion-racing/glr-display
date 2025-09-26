@@ -84,6 +84,10 @@ int globalButton1 = 0;
 int globalButton2 = 0;
 int globalButton3 = 0;
 int globalButton4 = 0;
+
+volatile int     g_voltage_mV[DISPLAY_CELL_COUNT]      = {0};
+volatile int     g_temperature_dC[DISPLAY_TEMP_COUNT]  = {0};
+volatile uint8_t g_cell_dirty[DISPLAY_CELL_COUNT]      = {0};
 /* USER CODE END PV */
 
 /* Private function prototypes -----------------------------------------------*/
@@ -124,6 +128,7 @@ volatile uint32_t last_can_error = 0;
    CAN_IT_RX_FIFO0_MSG_PENDING is enabled and the IRQ is correctly wired.
    "CAN2 RX0 Interrupts" needs to be enabled in NVIC Settings*/
 
+/*
 void HAL_CAN_RxFifo0MsgPendingCallback(CAN_HandleTypeDef *hcan)    // RX-Interrupt-Callback for FIFO0
 {
     if (hcan->Instance != CAN2) return;
@@ -131,7 +136,67 @@ void HAL_CAN_RxFifo0MsgPendingCallback(CAN_HandleTypeDef *hcan)    // RX-Interru
         rx_count++;
         globalSpeed++;
     }
+}*/
+
+
+void HAL_CAN_RxFifo0MsgPendingCallback(CAN_HandleTypeDef *hcan)
+{
+    if (hcan->Instance != CAN2) return;
+
+    CAN_RxHeaderTypeDef rh;
+    uint8_t d[8];
+
+    if (HAL_CAN_GetRxMessage(hcan, CAN_RX_FIFO0, &rh, d) != HAL_OK) return;
+
+    if (rh.IDE != CAN_ID_EXT) return;
+
+    if (rh.ExtId >= BASE_CAN_ID && rh.ExtId < (BASE_CAN_ID + DISPLAY_CELL_COUNT))
+    {
+        uint32_t c = rh.ExtId - BASE_CAN_ID;   // 0..DISPLAY_CELL_COUNT-1
+        if (c >= DISPLAY_CELL_COUNT) return;
+
+
+        int16_t cellVoltage_mV = (int16_t)((uint16_t)d[0] | ((uint16_t)d[1] << 8));
+        int16_t temp_centi = (int16_t)((uint16_t)d[4] | ((uint16_t)d[5] << 8));
+        int16_t cellTemp_dC;
+
+        if ((d[4] | d[5]) != 0) {
+            cellTemp_dC = temp_centi / 10;
+            cellTemp_dC = (int16_t)((uint16_t)d[2] | ((uint16_t)d[3] << 8));
+        }
+
+        g_voltage_mV[c] = cellVoltage_mV;
+        if (c < DISPLAY_TEMP_COUNT) {
+            g_temperature_dC[c] = cellTemp_dC;
+        }
+        g_cell_dirty[c] = 1;
+        return;
+    }
+/*
+    if (rh.ExtId >= BASE_CAN_ID && rh.ExtId < (BASE_CAN_ID + DISPLAY_CELL_COUNT))
+    {
+        uint32_t c = rh.ExtId - BASE_CAN_ID;     // 0..11
+
+        int16_t cellVoltage_mV = (int16_t)((uint16_t)d[0] | ((uint16_t)d[1] << 8));
+        int16_t cellTemp_dC    = (int16_t)((uint16_t)d[2] | ((uint16_t)d[3] << 8));
+
+
+        g_voltage_mV[c]     = cellVoltage_mV;
+        if (c < DISPLAY_TEMP_COUNT)
+            g_temperature_dC[c] = cellTemp_dC;
+
+        g_cell_dirty[c] = 1;
+        return;
+    }*/
+
+
+    if (rh.ExtId == (BASE_CAN_ID + DISPLAY_CELL_COUNT))
+    {
+
+        return;
+    }
 }
+
 
 /* Error interrupt callback: called on CAN error conditions when error interrupts are enabled. */
 
@@ -243,9 +308,9 @@ int main(void)
    tx.DLC  = 4;
 
    /* Queue the frame for transmission*/
-   if (HAL_CAN_AddTxMessage(&hcan2, &tx, payload, &mbox) != HAL_OK) {
+   //if (HAL_CAN_AddTxMessage(&hcan2, &tx, payload, &mbox) != HAL_OK) {
 
-   }
+   //}
 
   /* USER CODE END 2 */
 
@@ -280,7 +345,7 @@ int main(void)
 
   /*  A task for the transmission is created*/
 
-  osThreadNew(CANTxTask, NULL, &(osThreadAttr_t){ .name="CANTx", .stack_size=512, .priority=osPriorityNormal });
+  // osThreadNew(CANTxTask, NULL, &(osThreadAttr_t){ .name="CANTx", .stack_size=512, .priority=osPriorityNormal });
   /* USER CODE END RTOS_THREADS */
 
   /* USER CODE BEGIN RTOS_EVENTS */

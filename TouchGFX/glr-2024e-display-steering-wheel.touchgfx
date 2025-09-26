@@ -44,7 +44,7 @@
               "Type": "ActionGotoScreen",
               "ScreenTransitionType": "ScreenTransitionCover",
               "ScreenTransitionDirection": "East",
-              "ActionComponent": "base"
+              "ActionComponent": "battery"
             }
           }
         ]
@@ -146,12 +146,43 @@
       },
       {
         "Name": "battery",
+        "CanvasBufferSize": 7200,
         "Components": [
           {
             "Type": "Box",
             "Name": "background",
             "Width": 480,
             "Height": 800,
+            "Color": {
+              "Red": 102,
+              "Green": 209,
+              "Blue": 4
+            }
+          },
+          {
+            "Type": "SvgImage",
+            "Name": "logo",
+            "X": 2,
+            "Y": 570,
+            "Width": 465,
+            "Height": 158,
+            "Image": "baseLogoText.svg",
+            "LockToCenter": true,
+            "ImagePositionX": 30.69999999999999,
+            "ImagePositionY": 42.8,
+            "ImageHorizontalScale": 0.4,
+            "ImageVerticalScale": 0.4,
+            "RotationCenterX": 232.5,
+            "RotationCenterY": 79.0
+          },
+          {
+            "Type": "TextArea",
+            "Name": "cellVoltageOverview_1",
+            "Y": 160,
+            "Width": 480,
+            "Height": 51,
+            "TextId": "__SingleUse_JJFG",
+            "TextRotation": "0",
             "Color": {
               "Red": 255,
               "Green": 255,
@@ -160,70 +191,33 @@
           },
           {
             "Type": "TextArea",
-            "Name": "module1",
-            "Y": 120,
-            "Width": 96,
-            "Height": 20,
-            "TextId": "__SingleUse_DF1V",
-            "TextRotation": "0"
-          },
-          {
-            "Type": "TextArea",
-            "Name": "module2",
-            "X": 96,
-            "Y": 120,
-            "Width": 96,
-            "Height": 20,
-            "TextId": "__SingleUse_71M4",
-            "TextRotation": "0"
-          },
-          {
-            "Type": "TextArea",
-            "Name": "module3",
-            "X": 192,
-            "Y": 120,
-            "Width": 96,
-            "Height": 20,
-            "TextId": "__SingleUse_ZQ9Z",
-            "TextRotation": "0"
-          },
-          {
-            "Type": "TextArea",
             "Name": "cellVoltageOverview",
-            "Y": 160,
+            "X": 2,
+            "Y": 310,
             "Width": 480,
-            "Height": 20,
+            "Height": 60,
             "TextId": "__SingleUse_4TDL",
-            "TextRotation": "0"
+            "TextRotation": "0",
+            "Color": {
+              "Red": 255,
+              "Green": 255,
+              "Blue": 255
+            }
           },
           {
             "Type": "TextArea",
             "Name": "cellTemperatureOverview",
-            "Y": 440,
+            "X": -6,
+            "Y": 460,
             "Width": 480,
-            "Height": 20,
+            "Height": 56,
             "TextId": "__SingleUse_OE4T",
-            "TextRotation": "0"
-          },
-          {
-            "Type": "TextArea",
-            "Name": "module4",
-            "X": 288,
-            "Y": 120,
-            "Width": 96,
-            "Height": 20,
-            "TextId": "__SingleUse_EP31",
-            "TextRotation": "0"
-          },
-          {
-            "Type": "TextArea",
-            "Name": "module5",
-            "X": 384,
-            "Y": 120,
-            "Width": 96,
-            "Height": 20,
-            "TextId": "__SingleUse_ZSCW",
-            "TextRotation": "0"
+            "TextRotation": "0",
+            "Color": {
+              "Red": 255,
+              "Green": 255,
+              "Blue": 255
+            }
           }
         ],
         "Interactions": []

@@ -12,6 +12,10 @@ public:
     virtual void setupScreen();
     virtual void tearDownScreen();
 
+
+    // Wird von TouchGFX in jedem Frame aufgerufen
+    virtual void handleTickEvent() override;
+
     void updateVoltageCell(int index, int voltage_mV);
     void updateTemperatureCell(int index, int temperature_dC);
 
@@ -21,3 +25,4 @@ protected:
 };
 
 #endif // BATTERYVIEW_HPP
+
