@@ -24,9 +24,12 @@ extern int globalButton4;
 // IDs wie im Sender
 #define BASE_CAN_ID        0x0000B000u
 
-//  Zellen,gültige Temperaturen
-#define DISPLAY_CELL_COUNT 120
-#define DISPLAY_TEMP_COUNT 100
+// Anzahl an ADBMS Boards
+#define AD6830_COUNT 10
+
+// Zellen, und Temperaturen
+#define DISPLAY_CELL_COUNT 12 * AD6830_COUNT
+#define DISPLAY_TEMP_COUNT 10 * AD6830_COUNT
 
 // Werte, die der RX-IRQ füllt und die GUI liest
 extern volatile int     g_voltage_mV[DISPLAY_CELL_COUNT];

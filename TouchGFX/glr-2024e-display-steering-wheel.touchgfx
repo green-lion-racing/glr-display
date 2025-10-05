@@ -43,7 +43,7 @@
             "Action": {
               "Type": "ActionGotoScreen",
               "ScreenTransitionType": "ScreenTransitionNone",
-              "ActionComponent": "battery"
+              "ActionComponent": "base"
             }
           }
         ]
@@ -57,10 +57,11 @@
             "X": 1,
             "Width": 480,
             "Height": 800,
+            "Visible": false,
             "Color": {
-              "Red": 255,
-              "Green": 255,
-              "Blue": 255
+              "Red": 102,
+              "Green": 209,
+              "Blue": 4
             }
           },
           {
@@ -70,6 +71,7 @@
             "Y": 47,
             "Width": 106,
             "Height": 48,
+            "Visible": false,
             "TextId": "__SingleUse_WE83",
             "TextRotation": "0",
             "AutoSize": true
@@ -80,6 +82,7 @@
             "X": 114,
             "Width": 147,
             "Height": 91,
+            "Visible": false,
             "TextId": "__SingleUse_5XVV",
             "TextRotation": "0",
             "Wildcard1": {
@@ -95,6 +98,7 @@
             "Y": 700,
             "Width": 120,
             "Height": 100,
+            "Visible": false,
             "Color": {
               "Red": 255,
               "Green": 255,
@@ -108,6 +112,7 @@
             "Y": 700,
             "Width": 120,
             "Height": 100,
+            "Visible": false,
             "Color": {
               "Red": 255,
               "Green": 255,
@@ -121,6 +126,7 @@
             "Y": 700,
             "Width": 120,
             "Height": 100,
+            "Visible": false,
             "Color": {
               "Red": 255,
               "Green": 255,
@@ -134,22 +140,16 @@
             "Y": 700,
             "Width": 120,
             "Height": 100,
+            "Visible": false,
             "Color": {
               "Red": 255,
               "Green": 255,
               "Blue": 255
             }
-          }
-        ],
-        "Interactions": []
-      },
-      {
-        "Name": "battery",
-        "CanvasBufferSize": 7200,
-        "Components": [
+          },
           {
             "Type": "Box",
-            "Name": "background",
+            "Name": "backgroundGreen",
             "Width": 480,
             "Height": 800,
             "Color": {
@@ -159,27 +159,12 @@
             }
           },
           {
-            "Type": "SvgImage",
-            "Name": "logo",
-            "Y": 652,
-            "Width": 480,
-            "Height": 148,
-            "Image": "baseLogoText.svg",
-            "LockToCenter": true,
-            "ImagePositionX": 38.19999999999999,
-            "ImagePositionY": 37.8,
-            "ImageHorizontalScale": 0.4,
-            "ImageVerticalScale": 0.4,
-            "RotationCenterX": 240.0,
-            "RotationCenterY": 74.0
-          },
-          {
             "Type": "TextArea",
             "Name": "packVoltage",
             "Y": 601,
             "Width": 480,
             "Height": 51,
-            "TextId": "__SingleUse_JJFG",
+            "TextId": "__SingleUse_JJFA",
             "TextRotation": "0",
             "Color": {
               "Red": 255,
@@ -221,7 +206,7 @@
             "Y": 160,
             "Width": 480,
             "Height": 51,
-            "TextId": "__SingleUse_VGGI",
+            "TextId": "__SingleUse_VGGA",
             "TextRotation": "0",
             "Color": {
               "Red": 255,
@@ -230,7 +215,117 @@
             }
           }
         ],
-        "Interactions": []
+        "Interactions": [
+          {
+            "InteractionName": "changeScreen",
+            "Trigger": {
+              "Type": "TriggerOnEveryTick",
+              "TickCount": 600
+            },
+            "Action": {
+              "Type": "ActionGotoScreen",
+              "ScreenTransitionType": "ScreenTransitionNone",
+              "ActionComponent": "battery"
+            }
+          }
+        ]
+      },
+      {
+        "Name": "battery",
+        "Components": [
+          {
+            "Type": "Box",
+            "Name": "background",
+            "Width": 480,
+            "Height": 800,
+            "Color": {
+              "Red": 255,
+              "Green": 255,
+              "Blue": 255
+            }
+          },
+          {
+            "Type": "TextArea",
+            "Name": "module1",
+            "Y": 120,
+            "Width": 96,
+            "Height": 20,
+            "TextId": "__SingleUse_DF1V",
+            "TextRotation": "0"
+          },
+          {
+            "Type": "TextArea",
+            "Name": "module2",
+            "X": 96,
+            "Y": 120,
+            "Width": 96,
+            "Height": 20,
+            "TextId": "__SingleUse_71M4",
+            "TextRotation": "0"
+          },
+          {
+            "Type": "TextArea",
+            "Name": "module3",
+            "X": 192,
+            "Y": 120,
+            "Width": 96,
+            "Height": 20,
+            "TextId": "__SingleUse_ZQ9Z",
+            "TextRotation": "0"
+          },
+          {
+            "Type": "TextArea",
+            "Name": "module4",
+            "X": 288,
+            "Y": 120,
+            "Width": 96,
+            "Height": 20,
+            "TextId": "__SingleUse_EP31",
+            "TextRotation": "0"
+          },
+          {
+            "Type": "TextArea",
+            "Name": "module5",
+            "X": 384,
+            "Y": 120,
+            "Width": 96,
+            "Height": 20,
+            "TextId": "__SingleUse_ZSCW",
+            "TextRotation": "0"
+          },
+          {
+            "Type": "TextArea",
+            "Name": "cellVoltageOverview",
+            "Y": 160,
+            "Width": 480,
+            "Height": 20,
+            "TextId": "__SingleUse_4TDA",
+            "TextRotation": "0"
+          },
+          {
+            "Type": "TextArea",
+            "Name": "cellTemperatureOverview",
+            "Y": 440,
+            "Width": 480,
+            "Height": 20,
+            "TextId": "__SingleUse_OE4A",
+            "TextRotation": "0"
+          }
+        ],
+        "Interactions": [
+          {
+            "InteractionName": "changeScreen",
+            "Trigger": {
+              "Type": "TriggerOnEveryTick",
+              "TickCount": 600
+            },
+            "Action": {
+              "Type": "ActionGotoScreen",
+              "ScreenTransitionType": "ScreenTransitionNone",
+              "ActionComponent": "base"
+            }
+          }
+        ]
       }
     ],
     "CustomContainerDefinitions": [],

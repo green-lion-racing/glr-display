@@ -12,7 +12,6 @@ public:
     virtual void setupScreen();
     virtual void tearDownScreen();
 
-
     // Wird von TouchGFX in jedem Frame aufgerufen
     virtual void handleTickEvent() override;
 

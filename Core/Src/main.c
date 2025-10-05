@@ -164,7 +164,7 @@ void HAL_CAN_RxFifo0MsgPendingCallback(CAN_HandleTypeDef *hcan)
         g_cell_dirty[c] = 1;
         return;
     }
-/*
+
     if (rh.ExtId >= BASE_CAN_ID && rh.ExtId < (BASE_CAN_ID + DISPLAY_CELL_COUNT))
     {
         uint32_t c = rh.ExtId - BASE_CAN_ID;     // 0..11

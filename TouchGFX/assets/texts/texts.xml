@@ -14,27 +14,46 @@
       <Text Id="__SingleUse_WE83" Alignment="Left" TypographyId="Size40">
         <Translation Language="GB">km/h</Translation>
       </Text>
-    </TextGroup>
-    <TextGroup Id="battery">
-      <Text Id="CELL_TEMP_TEXT" Alignment="Center" TypographyId="Size90">
-        <Translation Language="GB">&lt;value&gt;°C</Translation>
-      </Text>
-      <Text Id="CELL_VOLTAGE_TEXT" Alignment="Center" TypographyId="Size90">
-        <Translation Language="GB" Alignment="Center">&lt;value&gt;V</Translation>
-      </Text>
       <Text Id="__SingleUse_OE4T" Alignment="Center" TypographyId="Size40">
         <Translation Language="GB">Highest Temperature</Translation>
       </Text>
       <Text Id="__SingleUse_4TDL" Alignment="Center" TypographyId="Size40">
         <Translation Language="GB">Lowest Voltage</Translation>
       </Text>
-    </TextGroup>
-    <TextGroup Id="Unsorted">
-      <Text Id="__SingleUse_VGGI" Alignment="Center" TypographyId="Size40">
+      <Text Id="__SingleUse_VGGA" Alignment="Center" TypographyId="Size40">
         <Translation Language="GB">Highest Voltage</Translation>
       </Text>
-      <Text Id="__SingleUse_JJFG" Alignment="Center" TypographyId="Size40">
+      <Text Id="__SingleUse_JJFA" Alignment="Center" TypographyId="Size40">
         <Translation Language="GB">Pack Voltage</Translation>
+      </Text>
+    </TextGroup>
+    <TextGroup Id="battery">
+      <Text Id="CELL_TEMP_TEXT" Alignment="Center" TypographyId="Size20">
+        <Translation Language="GB" Alignment="Center">&lt;value&gt;°C</Translation>
+      </Text>
+      <Text Id="CELL_VOLTAGE_TEXT" Alignment="Center" TypographyId="Size20">
+        <Translation Language="GB" Alignment="Center">&lt;value&gt;V</Translation>
+      </Text>
+      <Text Id="__SingleUse_OE4A" Alignment="Center" TypographyId="Size20">
+        <Translation Language="GB">Cell Temperature Overview</Translation>
+      </Text>
+      <Text Id="__SingleUse_4TDA" Alignment="Center" TypographyId="Size20">
+        <Translation Language="GB">Cell Voltage Overview</Translation>
+      </Text>
+      <Text Id="__SingleUse_ZSCW" Alignment="Center" TypographyId="Size20">
+        <Translation Language="GB">Module 5</Translation>
+      </Text>
+      <Text Id="__SingleUse_EP31" Alignment="Center" TypographyId="Size20">
+        <Translation Language="GB">Module 4</Translation>
+      </Text>
+      <Text Id="__SingleUse_ZQ9Z" Alignment="Center" TypographyId="Size20">
+        <Translation Language="GB">Module 3</Translation>
+      </Text>
+      <Text Id="__SingleUse_71M4" Alignment="Center" TypographyId="Size20">
+        <Translation Language="GB">Module 2</Translation>
+      </Text>
+      <Text Id="__SingleUse_DF1V" Alignment="Center" TypographyId="Size20">
+        <Translation Language="GB">Module 1</Translation>
       </Text>
     </TextGroup>
   </Texts>
