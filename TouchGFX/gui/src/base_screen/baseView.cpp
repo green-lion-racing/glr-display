@@ -13,14 +13,18 @@ static touchgfx::Box maxVoltageBox;
 static touchgfx::TextAreaWithOneWildcard maxVoltageTA;
 static touchgfx::Unicode::UnicodeChar maxVoltageBuf[16];
 
+static touchgfx::Box minVoltageBox;
+static touchgfx::TextAreaWithOneWildcard minVoltageTA;
+static touchgfx::Unicode::UnicodeChar minVoltageBuf[16];
+
 static touchgfx::Box maxTempBox;
 static touchgfx::TextAreaWithOneWildcard maxTempTA;
 static touchgfx::Unicode::UnicodeChar maxTempBuf[16];
 
+static touchgfx::Box minTempBox;
+static touchgfx::TextAreaWithOneWildcard minTempTA;
+static touchgfx::Unicode::UnicodeChar minTempBuf[16];
 
-static touchgfx::Box minVoltageBox;
-static touchgfx::TextAreaWithOneWildcard minVoltageTA;
-static touchgfx::Unicode::UnicodeChar minVoltageBuf[16];
 
 // --- Gesamtspannung ---
 static touchgfx::Box packVoltageBox;
@@ -51,7 +55,7 @@ namespace {
 	static const touchgfx::colortype SCREEN_BG_NRM = touchgfx::Color::getColorFromRGB(0x00,0x80,0x00); // grün
 	static const touchgfx::colortype WARN_BG_YELLOW = touchgfx::Color::getColorFromRGB(0xFF,0xD7,0x00); // Gelb
 	static const uint8_t OVERLAY_ALPHA_ALARM = 160; // 0..255 – Deckkraft der roten Alarm-Lasche
-
+	static const uint8_t OVERLAY_ALPHA_WARN  = 120;
 
 }
 
@@ -82,7 +86,8 @@ void baseView::setupScreen()
     constexpr int Y_MINV   = 210;
     constexpr int Y_MAXT   = 360;
     constexpr int ROW_STEP = Y_MINV - Y_MAXV;       // = 150
-    constexpr int Y_PACK   = Y_MAXT + ROW_STEP;     // = 510
+    constexpr int Y_MINT   = Y_MAXT + ROW_STEP; 	// =
+    constexpr int Y_PACK   = Y_MAXT + ROW_STEP + ROW_STEP;
 
 
 
@@ -98,17 +103,42 @@ void baseView::setupScreen()
     maxVoltageTA.setPosition(MARGIN_X, 60, SCREEN_W - 2*MARGIN_X, BIG_HEIGHT);
     add(maxVoltageTA);
 
-    // --- Höchste Temperatur (darunter) ---
-    maxTempBox.setPosition(0, 360, SCREEN_W, BIG_HEIGHT);
-    maxTempBox.setColor(touchgfx::Color::getColorFromRGB(0xDD,0xDD,0xDD));
-    add(maxTempBox);
+    // --- Niedrigste Zellspannung (mittig) ---
+	minVoltageBox.setPosition(0, 210, SCREEN_W, BIG_HEIGHT);
+	minVoltageBox.setColor(touchgfx::Color::getColorFromRGB(0xDD,0xDD,0xDD));
+	add(minVoltageBox);
 
-    touchgfx::Unicode::snprintf(maxTempBuf, 16, "--.-");
-    maxTempTA.setTypedText(TypedText(T_TEMP_TEXT));       // <value>, große Typo
-    maxTempTA.setWildcard(maxTempBuf);
-    maxTempTA.setColor(touchgfx::Color::getColorFromRGB(0,0,0));
-    maxTempTA.setPosition(MARGIN_X, 360, SCREEN_W - 2*MARGIN_X, BIG_HEIGHT);
-    add(maxTempTA);
+	touchgfx::Unicode::snprintf(minVoltageBuf, 16, "--.--");
+	minVoltageTA.setTypedText(TypedText(T_VOLTAGE_TEXT)); // <value>, große Typo
+	minVoltageTA.setWildcard(minVoltageBuf);
+	minVoltageTA.setColor(touchgfx::Color::getColorFromRGB(0,0,0));
+	minVoltageTA.setPosition(MARGIN_X, 210, SCREEN_W - 2*MARGIN_X, BIG_HEIGHT);
+	add(minVoltageTA);
+
+	// --- Höchste Temperatur (darunter) ---
+	maxTempBox.setPosition(0, 360, SCREEN_W, BIG_HEIGHT);
+	maxTempBox.setColor(touchgfx::Color::getColorFromRGB(0xDD,0xDD,0xDD));
+	add(maxTempBox);
+
+	touchgfx::Unicode::snprintf(maxTempBuf, 16, "--.-");
+	maxTempTA.setTypedText(TypedText(T_TEMP_TEXT));
+	maxTempTA.setWildcard(maxTempBuf);
+	maxTempTA.setColor(touchgfx::Color::getColorFromRGB(0,0,0));
+	maxTempTA.setPosition(MARGIN_X, 360, SCREEN_W - 2*MARGIN_X, BIG_HEIGHT);
+	add(maxTempTA);                       // <<< FIX: hinzufügen
+
+	// --- Niedrigste Temperatur ---
+	minTempBox.setPosition(0, Y_MINT, SCREEN_W, BIG_HEIGHT);    // <<< FIX: Y_PACK -> Y_MINT
+	minTempBox.setColor(touchgfx::Color::getColorFromRGB(0xDD,0xDD,0xDD));
+	add(minTempBox);
+
+	touchgfx::Unicode::snprintf(minTempBuf, 16, "--.-");        // <<< FIX: minTempBuf statt maxTempBuf
+	minTempTA.setTypedText(TypedText(T_TEMP_TEXT));
+	minTempTA.setWildcard(minTempBuf);
+	minTempTA.setColor(touchgfx::Color::getColorFromRGB(0,0,0));
+	minTempTA.setPosition(MARGIN_X, Y_MINT, SCREEN_W - 2*MARGIN_X, BIG_HEIGHT);  // <<< FIX: Y_PACK -> Y_MINT
+	add(minTempTA);
+
 
     // --- Gesamtspannung (unter „höchste Temperatur“, gleicher Abstand) ---
     packVoltageBox.setPosition(0, Y_PACK, SCREEN_W, BIG_HEIGHT);
@@ -123,17 +153,7 @@ void baseView::setupScreen()
     add(packVoltageTA);
 
 
-    // --- Niedrigste Zellspannung (mittig) ---
-    minVoltageBox.setPosition(0, 210, SCREEN_W, BIG_HEIGHT);
-    minVoltageBox.setColor(touchgfx::Color::getColorFromRGB(0xDD,0xDD,0xDD));
-    add(minVoltageBox);
 
-    touchgfx::Unicode::snprintf(minVoltageBuf, 16, "--.--");
-    minVoltageTA.setTypedText(TypedText(T_VOLTAGE_TEXT)); // <value>, große Typo
-    minVoltageTA.setWildcard(minVoltageBuf);
-    minVoltageTA.setColor(touchgfx::Color::getColorFromRGB(0,0,0));
-    minVoltageTA.setPosition(MARGIN_X, 210, SCREEN_W - 2*MARGIN_X, BIG_HEIGHT);
-    add(minVoltageTA);
 }
 
 void baseView::tearDownScreen()
@@ -263,19 +283,57 @@ void baseView::handleTickEvent()
         const auto tc = (bg == WARN_BG) ? TEXT_COL_WRN : TEXT_COL_NRM;
         if (maxTempTA.getColor() != tc) { maxTempTA.setColor(tc); maxTempTA.invalidate(); }
     }
-    // --- Screen-Overlay: bei Alarm halbtransparent Rot, sonst unsichtbar ---
-    bool alarm = false;
-    if (maxV > -0x7FFFFFFF && isVoltageAlarm(maxV)) alarm = true;
-    if (minV <  0x7FFFFFFF && isVoltageAlarm(minV)) alarm = true;
-    if (maxT > -0x7FFFFFFF && isTempAlarm(maxT))    alarm = true;
+    // -- niedrigste Temperatur über alle (in dC) ---
+    int minT = 0x7FFFFFFF;
+    for (int i = 0; i < DISPLAY_TEMP_COUNT; ++i) {
+        const int t = g_temperature_dC[i];
+        if (t < minT) minT = t;
+    }
 
-    if (alarm) {
+    if (minT < 0x7FFFFFFF) {                       // <<< FIX: richtige Schranke
+        // dC -> "[-]d.d" (ohne Einheit)
+        if (minT < 0) {
+            const int absT = -minT;
+            touchgfx::Unicode::snprintf(minTempBuf, 16, "-%d.%d", absT/10, absT%10);
+        } else {
+            touchgfx::Unicode::snprintf(minTempBuf, 16, "%d.%d", minT/10, minT%10);
+        }
+        minTempTA.invalidate();
+
+        const auto bg = isTempAlarm(minT) ? WARN_BG : BASE_BG;
+        if (minTempBox.getColor() != bg) {         // <<< FIX: minTempBox statt maxTempBox
+            minTempBox.setColor(bg);
+            minTempBox.invalidate();
+        }
+        const auto tc = (bg == WARN_BG) ? TEXT_COL_WRN : TEXT_COL_NRM;
+        if (minTempTA.getColor() != tc) {
+            minTempTA.setColor(tc);
+            minTempTA.invalidate();
+        	}
+        }
+    // --- Screen-Overlay: bei Alarm halbtransparent Rot, sonst unsichtbar ---
+    bool alarmRed = false;
+    if (maxV > -0x7FFFFFFF && isVoltageAlarm(maxV)) alarmRed = true;
+    if (minV <  0x7FFFFFFF && isVoltageAlarm(minV)) alarmRed = true;
+    if (maxT > -0x7FFFFFFF && isTempAlarm(maxT))    alarmRed = true;
+    if (minT <  0x7FFFFFFF && isTempAlarm(minT))    alarmRed = true;    // minT mitprüfen
+
+    const bool canWarn = (g_can_error != 0);  // aus CAN-Flags (commErr | faultDet)
+
+    // Priorität: Rot > Orange > aus
+    if (alarmRed) {
         bool changed = false;
-        if (screenBgBox.getColor() != WARN_BG) { screenBgBox.setColor(WARN_BG); changed = true; }
+        if (screenBgBox.getColor() != WARN_BG)           { screenBgBox.setColor(WARN_BG); changed = true; }
         if (screenBgBox.getAlpha() != OVERLAY_ALPHA_ALARM) { screenBgBox.setAlpha(OVERLAY_ALPHA_ALARM); changed = true; }
         if (changed) screenBgBox.invalidate();
-    } else {
+    }
+    else if (canWarn) {
+        bool changed = false;
+        if (screenBgBox.getColor() != WARN_BG_YELLOW)      { screenBgBox.setColor(WARN_BG_YELLOW); changed = true; }
+        if (screenBgBox.getAlpha() != OVERLAY_ALPHA_WARN)  { screenBgBox.setAlpha(OVERLAY_ALPHA_WARN); changed = true; }
+        if (changed) screenBgBox.invalidate();
+    }
+    else {
         if (screenBgBox.getAlpha() != 0) { screenBgBox.setAlpha(0); screenBgBox.invalidate(); }
-        // Farbe im Normalfall egal, Alpha=0 macht es unsichtbar
     }
 }

@@ -62,6 +62,11 @@
         <Translation Language="GB">Module 1</Translation>
       </Text>
     </TextGroup>
+    <TextGroup Id="Unsorted">
+      <Text Id="__SingleUse_123L" Alignment="Center" TypographyId="Size40">
+        <Translation Language="GB">Lowest Temperature</Translation>
+      </Text>
+    </TextGroup>
   </Texts>
   <Typographies>
     <Typography Id="Size20" Font="verdana.ttf" Size="15" Bpp="4" IsVector="no" Direction="LTR" FallbackCharacter="?" WildcardCharacters="0123456789.-" />

@@ -161,8 +161,22 @@
           },
           {
             "Type": "TextArea",
+            "Name": "lowestTemperature",
+            "Y": 606,
+            "Width": 480,
+            "Height": 51,
+            "TextId": "__SingleUse_123L",
+            "TextRotation": "0",
+            "Color": {
+              "Red": 255,
+              "Green": 255,
+              "Blue": 255
+            }
+          },
+          {
+            "Type": "TextArea",
             "Name": "packVoltage",
-            "Y": 601,
+            "Y": 749,
             "Width": 480,
             "Height": 51,
             "TextId": "__SingleUse_JJFA",
