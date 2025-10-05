@@ -5,6 +5,9 @@
   </Languages>
   <Texts>
     <TextGroup Id="base">
+      <Text Id="BANNER_TEXT" Alignment="Center" TypographyId="CAN_FAULT_ERROR_TEXT">
+        <Translation Language="GB">&lt;value&gt;</Translation>
+      </Text>
       <Text Id="TEMP_TEXT" Alignment="Center" TypographyId="Size90">
         <Translation Language="GB" Alignment="Center">&lt;value&gt;°C</Translation>
       </Text>
@@ -69,8 +72,9 @@
     </TextGroup>
   </Texts>
   <Typographies>
-    <Typography Id="Size20" Font="verdana.ttf" Size="15" Bpp="4" IsVector="no" Direction="LTR" FallbackCharacter="?" WildcardCharacters="0123456789.-" />
+    <Typography Id="Size20" Font="verdana.ttf" Size="15" Bpp="4" IsVector="no" Direction="LTR" FallbackCharacter="?" WildcardCharacters="ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789:+()- ." />
     <Typography Id="Size40" Font="verdana.ttf" Size="40" Bpp="4" IsVector="no" Direction="LTR" FallbackCharacter="?" />
     <Typography Id="Size90" Font="consola.ttf" Size="90" Bpp="4" IsVector="no" Direction="LTR" FallbackCharacter="?" WildcardCharacters="0123456789.-" />
+    <Typography Id="CAN_FAULT_ERROR_TEXT" Font="verdana.ttf" Size="25" Bpp="4" IsVector="no" Direction="LTR" FallbackCharacter="?" WildcardCharacters="ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789:+()- ." />
   </Typographies>
 </TextDatabase>

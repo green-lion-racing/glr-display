@@ -88,8 +88,10 @@ int globalButton4 = 0;
 volatile int     g_voltage_mV[DISPLAY_CELL_COUNT]      = {0};
 volatile int     g_temperature_dC[DISPLAY_TEMP_COUNT]  = {0};
 volatile uint8_t g_cell_dirty[DISPLAY_CELL_COUNT]      = {0};
-
 volatile uint8_t g_can_error = 0;
+volatile uint8_t g_can_comm_err_mask = 0;
+volatile uint8_t g_can_fault_err_mask = 0;
+
 /* USER CODE END PV */
 
 /* Private function prototypes -----------------------------------------------*/
@@ -229,19 +231,30 @@ void HAL_CAN_RxFifo0MsgPendingCallback(CAN_HandleTypeDef *hcan)
     }
 
     // ---- SUMMARY-FRAMES: BASE + DISPLAY_CELL_COUNT + ic ----
-    // Byte 6: Bit0=isCommsError, Bit1=isFaultDetected
     if (id >= (BASE_CAN_ID + DISPLAY_CELL_COUNT) &&
-        id <  (BASE_CAN_ID + DISPLAY_CELL_COUNT + 16))   // Range für einige AD68; bei dir meist 1
+        id <  (BASE_CAN_ID + DISPLAY_CELL_COUNT + 16))   // Range für bis zu 16 Module
     {
         uint8_t flags    = d[6];
         uint8_t commErr  = (flags & 0x01u) ? 1u : 0u;
         uint8_t faultDet = (flags & 0x02u) ? 1u : 0u;
         uint8_t newErr   = (uint8_t)(commErr | faultDet);
 
-        if (g_can_error != newErr) {
-            g_can_error = newErr;
-            // GUI-Update triggern, auch ohne neue Zellframes
-            g_cell_dirty[0] = 1;
+        // Modulindex aus ID
+        uint32_t ic = id - (BASE_CAN_ID + DISPLAY_CELL_COUNT);
+        if (ic < AD6830_COUNT - 1) {
+            uint8_t bit = (uint8_t)(1u << ic);
+
+
+            if (commErr)  g_can_comm_err_mask  |= bit; else g_can_comm_err_mask  &= (uint8_t)~bit;
+            if (faultDet) g_can_fault_err_mask |= bit; else g_can_fault_err_mask &= (uint8_t)~bit;
+
+            uint8_t agg = ((g_can_comm_err_mask | g_can_fault_err_mask) != 0u) ? 1u : 0u;
+
+            if (g_can_error != agg) {
+                g_can_error = agg;// GUI-Update triggern
+            } else {
+                g_cell_dirty[0] = 1;
+            }
         }
         return;
     }

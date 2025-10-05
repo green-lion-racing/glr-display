@@ -9,6 +9,10 @@
 using namespace touchgfx;
 
 // ---- Aggregate only ----
+static touchgfx::Box errorBannerBox;
+static touchgfx::TextAreaWithOneWildcard errorBannerTA;
+static touchgfx::Unicode::UnicodeChar errorBannerBuf[64];
+
 static touchgfx::Box maxVoltageBox;
 static touchgfx::TextAreaWithOneWildcard maxVoltageTA;
 static touchgfx::Unicode::UnicodeChar maxVoltageBuf[16];
@@ -89,7 +93,18 @@ void baseView::setupScreen()
     constexpr int Y_MINT   = Y_MAXT + ROW_STEP; 	// =
     constexpr int Y_PACK   = Y_MAXT + ROW_STEP + ROW_STEP;
 
+    errorBannerBox.setPosition(0, 0, SCREEN_W, 36);
+    errorBannerBox.setColor(WARN_BG_YELLOW);
+    errorBannerBox.setAlpha(0);
+    add(errorBannerBox);
 
+    touchgfx::Unicode::snprintf(errorBannerBuf, 64, "");
+    errorBannerTA.setTypedText(TypedText(T_BANNER_TEXT));
+    errorBannerTA.setWildcard(errorBannerBuf);
+    errorBannerTA.setColor(TEXT_COL_NRM);
+    errorBannerTA.setPosition(MARGIN_X, 0, SCREEN_W - 2*MARGIN_X, 36);
+    errorBannerTA.setAlpha(0);
+    add(errorBannerTA);
 
     // --- Höchste Zellspannung (oben) ---
     maxVoltageBox.setPosition(0, 60, SCREEN_W, BIG_HEIGHT);
@@ -290,7 +305,7 @@ void baseView::handleTickEvent()
         if (t < minT) minT = t;
     }
 
-    if (minT < 0x7FFFFFFF) {                       // <<< FIX: richtige Schranke
+    if (minT < 0x7FFFFFFF) {
         // dC -> "[-]d.d" (ohne Einheit)
         if (minT < 0) {
             const int absT = -minT;
@@ -301,7 +316,7 @@ void baseView::handleTickEvent()
         minTempTA.invalidate();
 
         const auto bg = isTempAlarm(minT) ? WARN_BG : BASE_BG;
-        if (minTempBox.getColor() != bg) {         // <<< FIX: minTempBox statt maxTempBox
+        if (minTempBox.getColor() != bg) {
             minTempBox.setColor(bg);
             minTempBox.invalidate();
         }
@@ -318,9 +333,9 @@ void baseView::handleTickEvent()
     if (maxT > -0x7FFFFFFF && isTempAlarm(maxT))    alarmRed = true;
     if (minT <  0x7FFFFFFF && isTempAlarm(minT))    alarmRed = true;    // minT mitprüfen
 
-    const bool canWarn = (g_can_error != 0);  // aus CAN-Flags (commErr | faultDet)
+    const bool canWarn = (g_can_error != 0);  //
 
-    // Priorität: Rot > Orange > aus
+    // Priorität: Rot > Orange
     if (alarmRed) {
         bool changed = false;
         if (screenBgBox.getColor() != WARN_BG)           { screenBgBox.setColor(WARN_BG); changed = true; }
@@ -336,4 +351,52 @@ void baseView::handleTickEvent()
     else {
         if (screenBgBox.getAlpha() != 0) { screenBgBox.setAlpha(0); screenBgBox.invalidate(); }
     }
+
+    // CAN-Error-Banner-Text
+    uint8_t cm = g_can_comm_err_mask;
+    uint8_t fm = g_can_fault_err_mask;
+    uint8_t combined = (uint8_t)(cm | fm);
+    if (combined != 0u) {
+        // Ersten Modulindex mit Fehler finden
+        int first = 0;
+        while (first < 8 && ((combined & (1 << first)) == 0)) ++first;
+
+        bool comm  = (cm & (1 << first)) != 0;
+        bool fault = (fm & (1 << first)) != 0;
+
+        // Anzahl fehlerhafter Module zählen
+        int count = 0;
+        for (int i = 0; i < 8; ++i) if (combined & (1 << i)) ++count;
+
+        if (comm && fault) {
+            if (count > 1)
+                touchgfx::Unicode::snprintf(errorBannerBuf, 64, "CAN: M%d COMM+FAULT (+%d)", first+1, count-1);
+            else
+                touchgfx::Unicode::snprintf(errorBannerBuf, 64, "CAN: M%d COMM+FAULT", first+1);
+        } else if (comm) {
+            if (count > 1)
+                touchgfx::Unicode::snprintf(errorBannerBuf, 64, "CAN: M%d COMM (+%d)", first+1, count-1);
+            else
+                touchgfx::Unicode::snprintf(errorBannerBuf, 64, "CAN: M%d COMM", first+1);
+        } else { // nur FAULT
+            if (count > 1)
+                touchgfx::Unicode::snprintf(errorBannerBuf, 64, "CAN: M%d FAULT (+%d)", first+1, count-1);
+            else
+                touchgfx::Unicode::snprintf(errorBannerBuf, 64, "CAN: M%d FAULT", first+1);
+        }
+
+        // Banner einblenden
+        bool chg = false;
+        if (errorBannerBox.getAlpha() != 255) { errorBannerBox.setAlpha(255); chg = true; }
+        if (errorBannerTA.getAlpha()  != 255) { errorBannerTA.setAlpha(255);  chg = true; }
+        if (chg) { errorBannerBox.invalidate(); errorBannerTA.invalidate(); }
+        else     { errorBannerTA.invalidate(); } // nur Text neu
+    } else {
+        // Banner ausblenden
+        bool chg = false;
+        if (errorBannerBox.getAlpha() != 0) { errorBannerBox.setAlpha(0); chg = true; }
+        if (errorBannerTA.getAlpha()  != 0) { errorBannerTA.setAlpha(0);  chg = true; }
+        if (chg) { errorBannerBox.invalidate(); errorBannerTA.invalidate(); }
+    }
+
 }

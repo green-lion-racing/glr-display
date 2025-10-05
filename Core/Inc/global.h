@@ -25,7 +25,7 @@ extern int globalButton4;
 #define BASE_CAN_ID        0x0000B000u
 
 // Anzahl an ADBMS Boards
-#define AD6830_COUNT 10
+#define AD6830_COUNT 8
 
 // Zellen, und Temperaturen
 #define DISPLAY_CELL_COUNT 12 * AD6830_COUNT
@@ -36,7 +36,9 @@ extern volatile int     g_voltage_mV[DISPLAY_CELL_COUNT];
 extern volatile int     g_temperature_dC[DISPLAY_TEMP_COUNT];
 extern volatile uint8_t g_cell_dirty[DISPLAY_CELL_COUNT];
 
-extern volatile uint8_t g_can_error;
+extern volatile uint8_t g_can_error;          // existiert schon
+extern volatile uint8_t g_can_comm_err_mask;  // NEU: Bit i => Modul i Comm-Error
+extern volatile uint8_t g_can_fault_err_mask; // NEU: Bit i => Modul i Fault
 
 #ifdef __cplusplus
 }
