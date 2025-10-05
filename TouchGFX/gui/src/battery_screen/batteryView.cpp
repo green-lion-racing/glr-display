@@ -318,6 +318,11 @@ void batteryView::tearDownScreen()
 
 void batteryView::handleTickEvent()
 {
+	// Change screen on button press
+	if (globalButton3) {
+		switchToBaseScreen();
+	}
+
     // Fill voltages
     for (int i = 0; i < DISPLAY_CELL_COUNT; ++i)
     {

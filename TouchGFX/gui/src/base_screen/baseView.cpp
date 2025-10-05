@@ -92,7 +92,7 @@ void baseView::setupScreen()
     add(maxVoltageBox);
 
     touchgfx::Unicode::snprintf(maxVoltageBuf, 16, "--.--");
-    maxVoltageTA.setTypedText(TypedText(T_CELL_VOLTAGE_TEXT)); // <value>, große Typo
+    maxVoltageTA.setTypedText(TypedText(T_VOLTAGE_TEXT)); // <value>, große Typo
     maxVoltageTA.setWildcard(maxVoltageBuf);
     maxVoltageTA.setColor(touchgfx::Color::getColorFromRGB(0,0,0));
     maxVoltageTA.setPosition(MARGIN_X, 60, SCREEN_W - 2*MARGIN_X, BIG_HEIGHT);
@@ -104,7 +104,7 @@ void baseView::setupScreen()
     add(maxTempBox);
 
     touchgfx::Unicode::snprintf(maxTempBuf, 16, "--.-");
-    maxTempTA.setTypedText(TypedText(T_CELL_TEMP_TEXT));       // <value>, große Typo
+    maxTempTA.setTypedText(TypedText(T_TEMP_TEXT));       // <value>, große Typo
     maxTempTA.setWildcard(maxTempBuf);
     maxTempTA.setColor(touchgfx::Color::getColorFromRGB(0,0,0));
     maxTempTA.setPosition(MARGIN_X, 360, SCREEN_W - 2*MARGIN_X, BIG_HEIGHT);
@@ -116,7 +116,7 @@ void baseView::setupScreen()
     add(packVoltageBox);
 
     touchgfx::Unicode::snprintf(packVoltageBuf, 16, "--.--");
-    packVoltageTA.setTypedText(TypedText(T_CELL_VOLTAGE_TEXT)); // nur Zahl, keine Einheit
+    packVoltageTA.setTypedText(TypedText(T_VOLTAGE_TEXT)); // nur Zahl, keine Einheit
     packVoltageTA.setWildcard(packVoltageBuf);
     packVoltageTA.setColor(TEXT_COL_NRM);
     packVoltageTA.setPosition(MARGIN_X, Y_PACK, SCREEN_W - 2*MARGIN_X, BIG_HEIGHT);
@@ -129,7 +129,7 @@ void baseView::setupScreen()
     add(minVoltageBox);
 
     touchgfx::Unicode::snprintf(minVoltageBuf, 16, "--.--");
-    minVoltageTA.setTypedText(TypedText(T_CELL_VOLTAGE_TEXT)); // <value>, große Typo
+    minVoltageTA.setTypedText(TypedText(T_VOLTAGE_TEXT)); // <value>, große Typo
     minVoltageTA.setWildcard(minVoltageBuf);
     minVoltageTA.setColor(touchgfx::Color::getColorFromRGB(0,0,0));
     minVoltageTA.setPosition(MARGIN_X, 210, SCREEN_W - 2*MARGIN_X, BIG_HEIGHT);
@@ -143,6 +143,11 @@ void baseView::tearDownScreen()
 
 void baseView::handleTickEvent()
 {
+	// Change screen on button press
+	if (globalButton4) {
+		switchToBatteryScreen();
+	}
+
 	tickCounter++;
 
 	if (globalButton1) {

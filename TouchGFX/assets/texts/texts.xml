@@ -5,6 +5,12 @@
   </Languages>
   <Texts>
     <TextGroup Id="base">
+      <Text Id="TEMP_TEXT" Alignment="Center" TypographyId="Size90">
+        <Translation Language="GB" Alignment="Center">&lt;value&gt;°C</Translation>
+      </Text>
+      <Text Id="VOLTAGE_TEXT" Alignment="Center" TypographyId="Size90">
+        <Translation Language="GB" Alignment="Center">&lt;value&gt;V</Translation>
+      </Text>
       <Text Id="__SingleUse_GTEA" Alignment="Left" TypographyId="Size90">
         <Translation Language="GB">120</Translation>
       </Text>

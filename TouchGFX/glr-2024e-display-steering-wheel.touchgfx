@@ -36,6 +36,7 @@
         "Interactions": [
           {
             "InteractionName": "switchScreen",
+            "HasCompletedTrigger": true,
             "Trigger": {
               "Type": "TriggerOnEveryTick",
               "TickCount": 60
@@ -217,16 +218,21 @@
         ],
         "Interactions": [
           {
-            "InteractionName": "changeScreen",
+            "InteractionName": "batterySwitchScreen",
             "Trigger": {
-              "Type": "TriggerOnEveryTick",
-              "TickCount": 600
+              "Type": "TriggerWhen",
+              "ActionCustomTypeName": "Call base switchToBatteryScreen"
             },
             "Action": {
               "Type": "ActionGotoScreen",
               "ScreenTransitionType": "ScreenTransitionNone",
               "ActionComponent": "battery"
             }
+          }
+        ],
+        "CustomActions": [
+          {
+            "Name": "switchToBatteryScreen"
           }
         ]
       },
@@ -314,16 +320,21 @@
         ],
         "Interactions": [
           {
-            "InteractionName": "changeScreen",
+            "InteractionName": "baseSwitchScreen",
             "Trigger": {
-              "Type": "TriggerOnEveryTick",
-              "TickCount": 600
+              "Type": "TriggerWhen",
+              "ActionCustomTypeName": "Call battery switchToBaseScreen"
             },
             "Action": {
               "Type": "ActionGotoScreen",
               "ScreenTransitionType": "ScreenTransitionNone",
               "ActionComponent": "base"
             }
+          }
+        ],
+        "CustomActions": [
+          {
+            "Name": "switchToBaseScreen"
           }
         ]
       }
