@@ -38,12 +38,11 @@
             "InteractionName": "switchScreen",
             "Trigger": {
               "Type": "TriggerOnEveryTick",
-              "TickCount": 50
+              "TickCount": 60
             },
             "Action": {
               "Type": "ActionGotoScreen",
-              "ScreenTransitionType": "ScreenTransitionCover",
-              "ScreenTransitionDirection": "East",
+              "ScreenTransitionType": "ScreenTransitionNone",
               "ActionComponent": "battery"
             }
           }
@@ -70,7 +69,7 @@
             "X": 261,
             "Y": 47,
             "Width": 106,
-            "Height": 47,
+            "Height": 48,
             "TextId": "__SingleUse_WE83",
             "TextRotation": "0",
             "AutoSize": true
@@ -162,23 +161,22 @@
           {
             "Type": "SvgImage",
             "Name": "logo",
-            "X": 2,
-            "Y": 570,
-            "Width": 465,
-            "Height": 158,
+            "Y": 652,
+            "Width": 480,
+            "Height": 148,
             "Image": "baseLogoText.svg",
             "LockToCenter": true,
-            "ImagePositionX": 30.69999999999999,
-            "ImagePositionY": 42.8,
+            "ImagePositionX": 38.19999999999999,
+            "ImagePositionY": 37.8,
             "ImageHorizontalScale": 0.4,
             "ImageVerticalScale": 0.4,
-            "RotationCenterX": 232.5,
-            "RotationCenterY": 79.0
+            "RotationCenterX": 240.0,
+            "RotationCenterY": 74.0
           },
           {
             "Type": "TextArea",
-            "Name": "cellVoltageOverview_1",
-            "Y": 160,
+            "Name": "packVoltage",
+            "Y": 601,
             "Width": 480,
             "Height": 51,
             "TextId": "__SingleUse_JJFG",
@@ -191,8 +189,21 @@
           },
           {
             "Type": "TextArea",
-            "Name": "cellVoltageOverview",
-            "X": 2,
+            "Name": "highestTemperature",
+            "Y": 460,
+            "Width": 480,
+            "Height": 56,
+            "TextId": "__SingleUse_OE4T",
+            "TextRotation": "0",
+            "Color": {
+              "Red": 255,
+              "Green": 255,
+              "Blue": 255
+            }
+          },
+          {
+            "Type": "TextArea",
+            "Name": "lowestVoltage",
             "Y": 310,
             "Width": 480,
             "Height": 60,
@@ -206,12 +217,11 @@
           },
           {
             "Type": "TextArea",
-            "Name": "cellTemperatureOverview",
-            "X": -6,
-            "Y": 460,
+            "Name": "highestVoltage",
+            "Y": 160,
             "Width": 480,
-            "Height": 56,
-            "TextId": "__SingleUse_OE4T",
+            "Height": 51,
+            "TextId": "__SingleUse_VGGI",
             "TextRotation": "0",
             "Color": {
               "Red": 255,

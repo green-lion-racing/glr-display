@@ -30,8 +30,11 @@
       </Text>
     </TextGroup>
     <TextGroup Id="Unsorted">
-      <Text Id="__SingleUse_JJFG" Alignment="Center" TypographyId="Size40">
+      <Text Id="__SingleUse_VGGI" Alignment="Center" TypographyId="Size40">
         <Translation Language="GB">Highest Voltage</Translation>
+      </Text>
+      <Text Id="__SingleUse_JJFG" Alignment="Center" TypographyId="Size40">
+        <Translation Language="GB">Pack Voltage</Translation>
       </Text>
     </TextGroup>
   </Texts>

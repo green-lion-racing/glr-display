@@ -33,6 +33,8 @@ extern volatile int     g_voltage_mV[DISPLAY_CELL_COUNT];
 extern volatile int     g_temperature_dC[DISPLAY_TEMP_COUNT];
 extern volatile uint8_t g_cell_dirty[DISPLAY_CELL_COUNT];
 
+extern volatile uint8_t g_can_error;
+
 #ifdef __cplusplus
 }
 #endif

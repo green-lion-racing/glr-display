@@ -88,6 +88,8 @@ int globalButton4 = 0;
 volatile int     g_voltage_mV[DISPLAY_CELL_COUNT]      = {0};
 volatile int     g_temperature_dC[DISPLAY_TEMP_COUNT]  = {0};
 volatile uint8_t g_cell_dirty[DISPLAY_CELL_COUNT]      = {0};
+
+volatile uint8_t g_can_error = 0;
 /* USER CODE END PV */
 
 /* Private function prototypes -----------------------------------------------*/
@@ -129,16 +131,6 @@ volatile uint32_t last_can_error = 0;
    "CAN2 RX0 Interrupts" needs to be enabled in NVIC Settings*/
 
 /*
-void HAL_CAN_RxFifo0MsgPendingCallback(CAN_HandleTypeDef *hcan)    // RX-Interrupt-Callback for FIFO0
-{
-    if (hcan->Instance != CAN2) return;
-    if (HAL_CAN_GetRxMessage(hcan, CAN_RX_FIFO0, &RxHeader, RxData) == HAL_OK) {
-        rx_count++;
-        globalSpeed++;
-    }
-}*/
-
-
 void HAL_CAN_RxFifo0MsgPendingCallback(CAN_HandleTypeDef *hcan)
 {
     if (hcan->Instance != CAN2) return;
@@ -187,7 +179,7 @@ void HAL_CAN_RxFifo0MsgPendingCallback(CAN_HandleTypeDef *hcan)
 
         g_cell_dirty[c] = 1;
         return;
-    }*/
+    }
 
 
     if (rh.ExtId == (BASE_CAN_ID + DISPLAY_CELL_COUNT))
@@ -195,6 +187,66 @@ void HAL_CAN_RxFifo0MsgPendingCallback(CAN_HandleTypeDef *hcan)
 
         return;
     }
+}
+*/
+
+void HAL_CAN_RxFifo0MsgPendingCallback(CAN_HandleTypeDef *hcan)
+{
+    if (hcan->Instance != CAN2) return;
+
+    CAN_RxHeaderTypeDef rh;
+    uint8_t d[8];
+
+    if (HAL_CAN_GetRxMessage(hcan, CAN_RX_FIFO0, &rh, d) != HAL_OK) return;
+    if (rh.IDE != CAN_ID_EXT) return;
+    if (rh.RTR != CAN_RTR_DATA) return;
+    if (rh.DLC < 8) return;
+
+    const uint32_t id = rh.ExtId;
+
+    if (id >= BASE_CAN_ID && id < (BASE_CAN_ID + DISPLAY_CELL_COUNT))
+    {
+        uint32_t c = id - BASE_CAN_ID;
+        if (c >= DISPLAY_CELL_COUNT) return;
+
+        int16_t cellVoltage_mV = (int16_t)((uint16_t)d[0] | ((uint16_t)d[1] << 8));
+
+
+        int16_t temp_centi = (int16_t)((uint16_t)d[4] | ((uint16_t)d[5] << 8));
+        int16_t cellTemp_dC;
+        if ((d[4] | d[5]) != 0) {
+            cellTemp_dC = temp_centi / 10;
+        } else {
+            cellTemp_dC = (int16_t)((uint16_t)d[2] | ((uint16_t)d[3] << 8));
+        }
+
+        g_voltage_mV[c] = cellVoltage_mV;
+        if (c < DISPLAY_TEMP_COUNT) {
+            g_temperature_dC[c] = cellTemp_dC;
+        }
+        g_cell_dirty[c] = 1;
+        return;
+    }
+
+    // ---- SUMMARY-FRAMES: BASE + DISPLAY_CELL_COUNT + ic ----
+    // Byte 6: Bit0=isCommsError, Bit1=isFaultDetected
+    if (id >= (BASE_CAN_ID + DISPLAY_CELL_COUNT) &&
+        id <  (BASE_CAN_ID + DISPLAY_CELL_COUNT + 16))   // Range für einige AD68; bei dir meist 1
+    {
+        uint8_t flags    = d[6];
+        uint8_t commErr  = (flags & 0x01u) ? 1u : 0u;
+        uint8_t faultDet = (flags & 0x02u) ? 1u : 0u;
+        uint8_t newErr   = (uint8_t)(commErr | faultDet);
+
+        if (g_can_error != newErr) {
+            g_can_error = newErr;
+            // GUI-Update triggern, auch ohne neue Zellframes
+            g_cell_dirty[0] = 1;
+        }
+        return;
+    }
+
+    // Alles andere ignorieren
 }
 
 
